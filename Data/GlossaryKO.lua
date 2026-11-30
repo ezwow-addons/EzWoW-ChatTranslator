@@ -4125,4 +4125,72 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 선수=골드팟 클리어조(선수)=carry
 점사=집중 공격=focus fire
 탐=마나 회복 시간=mana break
+가실=같이 가실 분=anyone want to go
+모십니다=모집합니다=looking for more
+모셔=모집합니다=looking for more
+모심=모집합니다=looking for more
+모셔여=모집합니다=looking for more
+합니다=합니다=doing
+선입팟=아이템 선입 파티=soft reserve group
+선입 파티=아이템 선입 파티=soft reserve group
+선입=사전 희망 아이템 지정=soft reserve
+부터=부터=starting from
+알카즈=알카즈 감옥=Alcaz Prison
+알카즈 감옥=알카즈 감옥=Alcaz Prison
+후문=뒷문=back entrance
+검은=검은=black
+솔룸=스트라솔름=Stratholme
+솔름=스트라솔름=Stratholme
+터번=터번=turban
+드림=드립니다=offering
+로데론페허=로데론의 폐허=Ruins of Lordaeron
+로데론폐허=로데론의 폐허=Ruins of Lordaeron
+로데론 폐허=로데론의 폐허=Ruins of Lordaeron
+로데론=로데론=Lordaeron
+페허=폐허=ruins
+폐허=폐허=ruins
+증뎀=주문 피해 증가=spell damage
+함께=함께=together
+십자군=십자군=crusaders
+팟가실=같이 파티 가실 분=anyone want to join
+가여=갑니다=going
+제드=제드 룬와처=Jed Runewatcher
+제드 룬와처=제드 룬와처=Jed Runewatcher
+줄기=줄기=stem
+괴수패스=괴수 건너뛰기=skip The Beast
+괴수 패스=괴수 건너뛰기=skip The Beast
+까지=까지=until
+드라키직=드라키사스 직행=straight to General Drakkisath
+드라키 직=드라키사스 직행=straight to General Drakkisath
+막방=마지막 방=last room
+문의=문의=contact
+성검=달렌드의 성검=Dal'Rend's Sacred Charge
+달렌드의 성검=달렌드의 성검=Dal'Rend's Sacred Charge
+성채=성채=citadel
+아픔=아프다=hurts
+가라앉은=가라앉은=submerged
+가라앉은 도시=가라앉은 도시=The Drowned City
+스트롬가드=스트롬가드=Stromgarde
+에서=에서=from
+검은심연=검은심연의 나락=Blackfathom Deeps
+검은아귀=검은아귀 요새=Blackmaw Hold
+필비=필살의 비수=Felstriker
+필살의 비수=필살의 비수=Felstriker
+하실=하실 분=anyone interested
+갑니다=갑니다=going
+가능=가능합니다=possible
+정문=정문=front entrance
+인센디우스=불의군주 인센디우스=Lord Incendius
+불의군주 인센디우스=불의군주 인센디우스=Lord Incendius
+잡으로=잡으러=going to kill
+잡으실=잡으실 분=anyone want to kill
+드립니다=드립니다=offering
+마력원=마력의 원천=source of magic
+있는=있는=with
+먼저=먼저=first
+본보기=본보기=example
+죽음의 본보기=죽음의 본보기=KILL ON SIGHT
+부조화=부조화=disharmony
+화염의 부조화=화염의 부조화=Disharmony of Flame
+빠르게=빠르게=quickly
 ]=]

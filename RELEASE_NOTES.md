@@ -1,9 +1,11 @@
-# v2.0.31
+# v2.0.32
 
 ### 한국어
-- 중국어 채팅의 "補/补"(힐러)를 번역합니다 (예: "來1補" → 힐러 1명 구함).
-- 영어 채팅에서 자주 쓰는 단어 12개(confirmed, landed, endgame, moon glade 등)를 번역합니다.
+- 채팅 클릭 복사를 제거했습니다. 아이템·퀘스트 링크는 게임의 상세 정보를 엽니다.
+- 툴팁 번역 표시를 제거했습니다. 미번역 문장은 설정의 **수집 문장**에서 볼 수 있습니다.
+- 채팅 사전을 보강하고 미등록 표현과 아이템 링크 색상 코드 처리를 개선했습니다.
 
 ### English
-- Chinese chat: "補/补" (healer) is now translated (e.g. "來1補" → need 1 healer).
-- English chat: 12 more everyday words are translated (confirmed, landed, endgame, moon glade and more).
+- Removed click-to-copy from chat messages. Item and quest links open their game details.
+- Removed tooltip translation display. Untranslated text is available under **Collected** in settings.
+- Expanded the chat dictionary and improved unknown-expression and item-link color handling.

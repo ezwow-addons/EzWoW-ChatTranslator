@@ -22,10 +22,7 @@ ns.SAME_SOURCE = { ko = "ko", en = "en", zhCN = "zh", zhTW = "zh", ru = "ru" }
 
 ns.DEFAULTS = {
     target = "auto",        
-    tooltip = {
-        enabled = true,     
-        collect = true,     
-    },
+    tooltip = { collect = true },
     chat = {
         enabled = true,     
         inline = true,      
@@ -40,11 +37,7 @@ ns.DEFAULTS = {
 local STR = {}
 
 STR.ko = {
-    tipUse = "사용 효과:", tipEquip = "착용 효과:", tipProc = "적중 시 발동:",
-    secTooltip = "툴팁 번역",
-    optTooltip = "아이템·주문 툴팁의 영어 문장 번역",
     optCollect = "번역 못 한 문장 모으기 (/ezct 수집)",
-    tooltipNote = "포에버 신규 아이템처럼 번역이 없는 설명을 툴팁 아래 EzWoW - Chat Translator 칸에 보여 줍니다.",
     collectCount = "모은 미번역 문장: %d개",
     collectHow = "게임을 끄면 WTF\\Account\\(계정)\\SavedVariables\\EzWoW-ChatTranslator.lua 에 저장됩니다. 이 파일을 보내 주시면 사전에 추가합니다. (/ezct 수집 초기화)",
     collectCleared = "모은 문장을 비웠습니다.",
@@ -55,8 +48,6 @@ STR.ko = {
     rough = "대략적인 뜻",
     terms = "찾은 표현",
     noTerms = "사전에 있는 표현이 없습니다.",
-    clickHint = "클릭: 복사창 열기 (번역기에 붙여넣기)",
-    copyTitle = "Ctrl+C로 복사한 뒤 번역기에 붙여넣으세요",
     copyDonate = "Ctrl+C로 복사해서 브라우저에 붙여넣으세요",
     close = "닫기",
     secTarget = "현지 언어 (번역 결과 언어)",
@@ -75,11 +66,7 @@ STR.ko = {
 }
 
 STR.en = {
-    tipUse = "Use:", tipEquip = "Equip:", tipProc = "Chance on hit:",
-    secTooltip = "Tooltip translation",
-    optTooltip = "Translate English text in item and spell tooltips",
     optCollect = "Collect untranslated sentences (/ezct collect)",
-    tooltipNote = "Untranslated descriptions (e.g. new Forever items) are shown in an EzWoW - Chat Translator section at the bottom of the tooltip.",
     collectCount = "Collected untranslated sentences: %d",
     collectHow = "They are saved to WTF\\Account\\(account)\\SavedVariables\\EzWoW-ChatTranslator.lua when you log out. Send that file to the author to add them. (/ezct collect clear)",
     collectCleared = "Collected sentences cleared.",
@@ -90,8 +77,6 @@ STR.en = {
     rough = "Rough meaning",
     terms = "Known terms",
     noTerms = "No known terms found.",
-    clickHint = "Click: open copy box (paste into a translator)",
-    copyTitle = "Press Ctrl+C, then paste into a translator",
     copyDonate = "Press Ctrl+C and paste into your browser",
     close = "Close",
     secTarget = "Local language (translate into)",
@@ -110,11 +95,7 @@ STR.en = {
 }
 
 STR.zhCN = {
-    tipUse = "使用：", tipEquip = "装备：", tipProc = "击中时可能：",
-    secTooltip = "鼠标提示翻译",
-    optTooltip = "翻译物品和法术提示中的英文",
     optCollect = "收集未翻译的句子 (/ezct collect)",
-    tooltipNote = "没有翻译的说明（如怀旧新物品）会显示在鼠标提示底部的 EzWoW - Chat Translator 栏中。",
     collectCount = "已收集未翻译句子：%d 条",
     collectHow = "退出游戏后保存在 WTF\\Account\\(账号)\\SavedVariables\\EzWoW-ChatTranslator.lua。把文件发给作者即可加入词典。(/ezct collect clear)",
     collectCleared = "已清空收集的句子。",
@@ -125,8 +106,6 @@ STR.zhCN = {
     rough = "大致意思",
     terms = "识别到的词",
     noTerms = "词典中没有找到相关词语。",
-    clickHint = "点击：打开复制框（粘贴到翻译器）",
-    copyTitle = "按 Ctrl+C 复制后粘贴到翻译器",
     copyDonate = "按 Ctrl+C 复制后粘贴到浏览器",
     close = "关闭",
     secTarget = "本地语言（翻译成）",
@@ -145,11 +124,7 @@ STR.zhCN = {
 }
 
 STR.zhTW = {
-    tipUse = "使用：", tipEquip = "裝備：", tipProc = "擊中時可能：",
-    secTooltip = "滑鼠提示翻譯",
-    optTooltip = "翻譯物品和法術提示中的英文",
     optCollect = "收集未翻譯的句子 (/ezct collect)",
-    tooltipNote = "沒有翻譯的說明（如懷舊新物品）會顯示在滑鼠提示底部的 EzWoW - Chat Translator 欄中。",
     collectCount = "已收集未翻譯句子：%d 條",
     collectHow = "離開遊戲後儲存在 WTF\\Account\\(帳號)\\SavedVariables\\EzWoW-ChatTranslator.lua。把檔案傳給作者即可加入詞典。(/ezct collect clear)",
     collectCleared = "已清空收集的句子。",
@@ -160,8 +135,6 @@ STR.zhTW = {
     rough = "大致意思",
     terms = "辨識到的詞",
     noTerms = "詞典中沒有找到相關詞語。",
-    clickHint = "點擊：開啟複製框（貼到翻譯器）",
-    copyTitle = "按 Ctrl+C 複製後貼到翻譯器",
     copyDonate = "按 Ctrl+C 複製後貼到瀏覽器",
     close = "關閉",
     secTarget = "本地語言（翻譯成）",
@@ -180,11 +153,7 @@ STR.zhTW = {
 }
 
 STR.ru = {
-    tipUse = "Использование:", tipEquip = "Если на персонаже:", tipProc = "Вероятность при попадании:",
-    secTooltip = "Перевод подсказок",
-    optTooltip = "Переводить английский текст в подсказках предметов и заклинаний",
     optCollect = "Собирать непереведённые фразы (/ezct collect)",
-    tooltipNote = "Описания без перевода (например, новые предметы Forever) показываются внизу подсказки в разделе EzWoW - Chat Translator.",
     collectCount = "Собрано непереведённых фраз: %d",
     collectHow = "Сохраняются при выходе в WTF\\Account\\(аккаунт)\\SavedVariables\\EzWoW-ChatTranslator.lua. Отправьте файл автору, чтобы их добавить. (/ezct collect clear)",
     collectCleared = "Собранные фразы очищены.",
@@ -195,8 +164,6 @@ STR.ru = {
     rough = "Примерный смысл",
     terms = "Найденные слова",
     noTerms = "В словаре ничего не найдено.",
-    clickHint = "Клик: окно копирования (вставьте в переводчик)",
-    copyTitle = "Нажмите Ctrl+C и вставьте в переводчик",
     copyDonate = "Нажмите Ctrl+C и вставьте в браузер",
     close = "Закрыть",
     secTarget = "Родной язык (переводить на)",

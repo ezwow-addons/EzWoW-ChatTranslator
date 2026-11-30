@@ -11,18 +11,7 @@ ns.LexiconBackgroundScanner = LexiconBackgroundScanner
 local inspectTip
 local queue, running = {}, false
 local PER_TICK = 8
-function LexiconBackgroundScanner.isFeatureEnabled()
-    return ns.db and ns.db.tooltip and ns.db.tooltip.collect and not ns.LATIN_NON_EN_CLIENT
-end
-
-function LexiconBackgroundScanner.readable(v)
-    if type(v) ~= "string" then return false end
-    if issecretvalue then
-        local isCallOk, secret = pcall(issecretvalue, v)
-        if not isCallOk or secret then return false end
-    end
-    return true
-end
+local collector = ns.TooltipCollector
 
 function LexiconBackgroundScanner.resolveScanTip()
     if not inspectTip then
@@ -37,23 +26,11 @@ function LexiconBackgroundScanner.extractTip(setter)
     tooltipObj:SetOwner(WorldFrame or UIParent, "ANCHOR_NONE")
     tooltipObj:ClearLines()
     if not pcall(setter, tooltipObj) then return end
-    local targetKey = ns.ResolveTargetLanguageCode()
-    if targetKey == "en" then targetKey = "ko" end 
-    for index = 1, tooltipObj:NumLines() do
-        local labelRegion = _G["EzWoWChatTranslatorScanTipTextLeft" .. index]
-        local isCallOk, extractSafeTooltipText = false, nil
-        if labelRegion and labelRegion.GetText then
-            isCallOk, extractSafeTooltipText = pcall(labelRegion.GetText, labelRegion)
-        end
-        if isCallOk and ns.IsTooltipSectionBoundary and ns.IsTooltipSectionBoundary(extractSafeTooltipText) then break end
-        if isCallOk and LexiconBackgroundScanner.readable(extractSafeTooltipText) and extractSafeTooltipText ~= "" and ns.TranslateTooltipLine then
-            pcall(ns.TranslateTooltipLine, extractSafeTooltipText, targetKey)
-        end
-    end
+    collector.collectTooltip(tooltipObj)
 end
 
 function LexiconBackgroundScanner.processNextQueuedBatch()
-    if not LexiconBackgroundScanner.isFeatureEnabled() then queue, running = {}, false; return end
+    if not collector.isEnabled() then queue, running = {}, false; return end
     if #queue == 0 then running = false return end
     for _ = 1, PER_TICK do
         local job = table.remove(queue, 1)
@@ -64,7 +41,7 @@ function LexiconBackgroundScanner.processNextQueuedBatch()
 end
 
 function LexiconBackgroundScanner.enqueue(job)
-    if not LexiconBackgroundScanner.isFeatureEnabled() then return end
+    if not collector.isEnabled() then return end
     queue[#queue + 1] = job
     if not running and C_Timer then
         running = true
@@ -76,7 +53,7 @@ end
 -- Inspect Spellbook
 -----------------------------------------------------------------------------
 function LexiconBackgroundScanner.inspectSpellbook()
-    if not LexiconBackgroundScanner.isFeatureEnabled() then return end
+    if not collector.isEnabled() then return end
     local visitedMap = {}
     local function addSpell(id)
         if type(id) == "number" and id > 0 and not visitedMap[id] then
@@ -110,7 +87,7 @@ end
 -- Inspect Talents
 -----------------------------------------------------------------------------
 function LexiconBackgroundScanner.inspectTalents()
-    if not LexiconBackgroundScanner.isFeatureEnabled() then return end
+    if not collector.isEnabled() then return end
     if not (GetNumTalentTabs and GetNumTalents) then return end
     for tabWidget = 1, GetNumTalentTabs() or 0 do
         for index = 1, GetNumTalents(tabWidget) or 0 do
@@ -124,7 +101,7 @@ end
 -----------------------------------------------------------------------------
 local scannedItems = {}
 function LexiconBackgroundScanner.inspectBags()
-    if not LexiconBackgroundScanner.isFeatureEnabled() then return end
+    if not collector.isEnabled() then return end
     local numSlots = (C_Container and C_Container.GetContainerNumSlots) or GetContainerNumSlots
     local itemID = (C_Container and C_Container.GetContainerItemID) or GetContainerItemID
     if not (numSlots and itemID) then return end
@@ -147,16 +124,16 @@ function ns.RestartBackgroundLexiconScan()
     queue = {}
     scannedItems = {}
     -- option turned on mid-session: run the initial scan now instead of waiting for a loading screen
-    if C_Timer and LexiconBackgroundScanner.isFeatureEnabled() then
+    if C_Timer and collector.isEnabled() then
         C_Timer.After(1, function()
-            if not LexiconBackgroundScanner.isFeatureEnabled() then return end
+            if not collector.isEnabled() then return end
             pcall(LexiconBackgroundScanner.inspectSpellbook); pcall(LexiconBackgroundScanner.inspectTalents); pcall(LexiconBackgroundScanner.inspectBags)
         end)
     end
 end
 local eventFrame = CreateFrame("Frame")
 eventFrame:SetScript("OnEvent", function(self, event)
-    if not LexiconBackgroundScanner.isFeatureEnabled() then return end
+    if not collector.isEnabled() then return end
     if event == "PLAYER_ENTERING_WORLD" then
         self:UnregisterEvent("PLAYER_ENTERING_WORLD")
         C_Timer.After(5, function() pcall(LexiconBackgroundScanner.inspectSpellbook); pcall(LexiconBackgroundScanner.inspectTalents); pcall(LexiconBackgroundScanner.inspectBags) end)

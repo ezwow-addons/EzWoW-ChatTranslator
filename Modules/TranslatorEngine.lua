@@ -283,10 +283,9 @@ function TranslationEngine.detectDominantScriptLang(text)
         local english = activeLanguageDict.en or {}
         -- the whole line is a Spanish phrase (and not English)
         if activeLanguageDict.es and activeLanguageDict.es[lookupKey] and not english[lookupKey] then return "es" end
-        -- or a German or French one: with letters only that language uses, or two
-        -- words or more of which one is not English or one is a word of that language
-        -- (single English-looking words stay English: regen, gift, route; and so do
-        -- lines of English game words only: "run brd", "ninja loot", "pull aoe")
+        -- A single German or French entry can identify the language if it has
+        -- no English entry and is unambiguous between German and French.
+        -- For phrases, also require a word or letter pointing to that language.
         local lower = text:lower()
         local tokens = TranslationEngine.segmentChatIntoTokens(text)
         local _, deScore, frScore = latinNeighbourLang(text, tokens)
@@ -301,8 +300,8 @@ function TranslationEngine.detectDominantScriptLang(text)
         local onlyIn
         for _, code in ipairs({ "de", "fr" }) do
             if activeLanguageDict[code] and activeLanguageDict[code][lookupKey] and not english[lookupKey]
-                and (lower:find(code == "de" and GERMAN_LETTERS or FRENCH_LETTERS)
-                    or (several and (notEnglish or (code == "de" and deScore or frScore) >= 1))) then
+                and (not several or lower:find(code == "de" and GERMAN_LETTERS or FRENCH_LETTERS)
+                    or notEnglish or (code == "de" and deScore or frScore) >= 1) then
                 onlyIn = onlyIn == nil and code or false
             end
         end

@@ -22,14 +22,11 @@ elseif locale == "jaJP" then ns.CLIENT_TARGET = "ja" end
 local LATIN_CLIENT = { deDE = true, frFR = true, esES = true, esMX = true, itIT = true, ptBR = true, ptPT = true }
 ns.LATIN_NON_EN_CLIENT = LATIN_CLIENT[locale] or false
 ns.STR.de = {
- tipUse="Benutzen:", tipEquip="Anlegen:", tipProc="Trefferchance:", title="EzWoW - Chat Translator",
- secTooltip="Tooltip-Übersetzung", optTooltip="Englische Objekt- und Zauberbeschreibungen übersetzen",
  optCollect="Nicht übersetzte Sätze sammeln (/ezct collect)",
- tooltipNote="Nicht übersetzte Beschreibungen werden unten im Tooltip im Abschnitt EzWoW - Chat Translator angezeigt.",
  collectCount="Gesammelte nicht übersetzte Sätze: %d", collectCleared="Gesammelte Sätze gelöscht.",
  collectHow="Wird beim Ausloggen in WTF\\Account\\(account)\\SavedVariables\\EzWoW-ChatTranslator.lua gespeichert. (/ezct collect clear)",
+ title="EzWoW - Chat Translator",
  glossTitle="%s → Deutsch", rough="Ungefähre Bedeutung", terms="Bekannte Begriffe", noTerms="Keine bekannten Begriffe im Wörterbuch gefunden.",
- clickHint="Klick: Kopierfenster öffnen", copyTitle="Strg+C drücken und in einen Übersetzer einfügen",
  copyDonate="Strg+C drücken und im Browser einfügen", close="Schließen", donate="Spenden",
  secTarget="Zielsprache", auto="Automatisch - Spielsprache (%s)",
  targetNote="Andere Sprachen werden in diese Sprache übersetzt. Auch die Oberfläche wechselt die Sprache.",
@@ -41,14 +38,11 @@ ns.STR.de = {
  tag={ko="KO",en="EN",zh="ZH",ja="JA",ru="RU",es="ES",de="DE",fr="FR"},
 }
 ns.STR.fr = {
- tipUse="Utiliser :", tipEquip="Équiper :", tipProc="Chance à l'impact :", title="EzWoW - Chat Translator",
- secTooltip="Traduction des infobulles", optTooltip="Traduire les descriptions en anglais des objets et sorts",
  optCollect="Collecter les phrases non traduites (/ezct collect)",
- tooltipNote="Les descriptions non traduites sont affichées au bas de l'infobulle dans la section EzWoW - Chat Translator.",
  collectCount="Phrases non traduites collectées : %d", collectCleared="Phrases collectées effacées.",
  collectHow="Enregistrées à la déconnexion dans WTF\\Account\\(account)\\SavedVariables\\EzWoW-ChatTranslator.lua. (/ezct collect clear)",
+ title="EzWoW - Chat Translator",
  glossTitle="%s → Français", rough="Sens approximatif", terms="Termes reconnus", noTerms="Aucun terme connu trouvé dans le dictionnaire.",
- clickHint="Clic : ouvrir la fenêtre de copie", copyTitle="Appuyez sur Ctrl+C et collez dans un traducteur",
  copyDonate="Appuyez sur Ctrl+C et collez dans votre navigateur", close="Fermer", donate="Faire un don",
  secTarget="Langue cible", auto="Auto - langue du jeu (%s)",
  targetNote="Les autres langues sont traduites dans cette langue. L'interface change également de langue.",
@@ -60,14 +54,11 @@ ns.STR.fr = {
  tag={ko="KO",en="EN",zh="ZH",ja="JA",ru="RU",es="ES",de="DE",fr="FR"},
 }
 ns.STR.ja = {
- tipUse="使用:", tipEquip="装備:", tipProc="命中時:", title="EzWoW - Chat Translator",
- secTooltip="ツールチップ翻訳", optTooltip="アイテム・呪文の英語説明を翻訳",
  optCollect="未翻訳の文を収集 (/ezct collect)",
- tooltipNote="未翻訳の説明をツールチップ下部の EzWoW - Chat Translator 欄に表示します。",
  collectCount="収集した未翻訳の文: %d", collectCleared="収集した文を削除しました。",
  collectHow="ログアウト後、WTF\\Account\\(account)\\SavedVariables\\EzWoW-ChatTranslator.lua に保存されます。作者に送信すると辞書を補強できます。(/ezct collect clear)",
+ title="EzWoW - Chat Translator",
  glossTitle="%s → 日本語", rough="おおよその意味", terms="登録された表現", noTerms="辞書に登録された表現がありません。",
- clickHint="クリック: コピー画面を開く", copyTitle="Ctrl+C でコピーして翻訳サービスに貼り付けてください",
  copyDonate="Ctrl+C でコピーしてブラウザーに貼り付けてください", close="閉じる", donate="寄付",
  secTarget="翻訳先の言語", auto="自動 - ゲーム言語 (%s)",
  targetNote="他の言語のチャットを選択した言語に翻訳します。画面の言語も切り替わります。",
@@ -79,14 +70,11 @@ ns.STR.ja = {
  tag={ko="KO",en="EN",zh="ZH",ja="JA",ru="RU",es="ES",de="DE",fr="FR"},
 }
 ns.STR.es = {
- tipUse="Uso:", tipEquip="Equipar:", tipProc="Probabilidad al golpear:", title="EzWoW - Chat Translator",
- secTooltip="Traducción de descripciones", optTooltip="Traducir las descripciones en inglés de objetos y hechizos",
  optCollect="Recopilar frases sin traducir (/ezct collect)",
- tooltipNote="Las descripciones sin traducir se muestran al final en la sección EzWoW - Chat Translator.",
  collectCount="Frases sin traducir recopiladas: %d", collectCleared="Se borraron las frases recopiladas.",
  collectHow="Se guardan al salir en WTF\\Account\\(account)\\SavedVariables\\EzWoW-ChatTranslator.lua. Envía el archivo al autor para ampliar el diccionario. (/ezct collect clear)",
+ title="EzWoW - Chat Translator",
  glossTitle="%s → Español", rough="Significado aproximado", terms="Expresiones conocidas", noTerms="No hay expresiones conocidas en el diccionario.",
- clickHint="Clic: abrir la ventana de copia", copyTitle="Pulsa Ctrl+C y pega el texto en un traductor",
  copyDonate="Pulsa Ctrl+C y pega el texto en tu navegador", close="Cerrar", donate="Donar",
  secTarget="Idioma de destino", auto="Automático - idioma del juego (%s)",
  targetNote="Los otros idiomas se traducen al seleccionado. La interfaz también cambia de idioma.",

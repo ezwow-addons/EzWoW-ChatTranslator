@@ -2917,4 +2917,9 @@ espera mana=마나 회복 기다려주세요=wait for mana
 revive por favor=부활 부탁해요=resurrect please
 piedra de hogar=귀환석=hearthstone
 casa de subastas=경매장=auction house
+entregar=제출하다=hand in
+está=~에 있다=is located
+escarlata=붉은십자군=Scarlet
+mamut=매머드=mammoth
+porfa=부탁해=please
 ]=]

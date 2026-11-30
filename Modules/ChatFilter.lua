@@ -1,6 +1,6 @@
 --===========================================================================
 -- EzWoW - Chat Translator
--- Modules/ChatFilter.lua : Real-Time Chat Channel Filter & Copyable Link Injector
+-- Modules/ChatFilter.lua : Real-Time Chat Channel Filter & Hover Glossary
 --===========================================================================
 local ADDON, ns = ...
 local type, pairs, ipairs, tonumber, tostring, select, pcall = type, pairs, ipairs, tonumber, tostring, select, pcall
@@ -29,7 +29,7 @@ local lineCache, lineOrder = {}, {}
 -- replaced. Links in the old private format ("wct:<id>" = translation,
 -- "wctcopy:<id>" = copy) are still recognized when clicked.
 -----------------------------------------------------------------------------
-local LINK_GLOSS, LINK_COPY = "gloss", "copy"
+local LINK_GLOSS = "gloss"
 -- the "copy list" link in the unknown-expressions notice (Modules/UnknownChat.lua)
 local LINK_UNKNOWN = "unknown"
 -- ... and the link that shows the addon's comment page address to copy
@@ -40,7 +40,7 @@ local useAddonLinks = type(EventRegistry) == "table" and type(EventRegistry.Regi
 
 function ChatStreamFilter.linkCode(action, id)
     if useAddonLinks then return ("|H%s%s:%d|h"):format(ADDON_LINK_HEAD, action, id) end
-    return ("|H%s:%d|h"):format(action == LINK_COPY and "wctcopy" or "wct", id)
+    return ("|Hwct:%d|h"):format(id)
 end
 
 -- Returns action, numeric id, isLegacy for any link this addon has ever printed.
@@ -61,25 +61,29 @@ function ChatStreamFilter.parseLink(link)
     local action, id = link:match(ADDON_LINK_PATTERN)
     if action then return action, tonumber(id), false end
     id = link:match("^wctcopy:(%d+)")
-    if id then return LINK_COPY, tonumber(id), true end
+    if id then return "copy", tonumber(id), true end
     id = link:match("^wct:(%d+)")
     if id then return LINK_GLOSS, tonumber(id), true end
     return nil
 end
 
-function ChatStreamFilter.hasLegacyLink(msg)
+function ChatStreamFilter.hasRetiredLink(msg)
     return msg:find("|Hwct:", 1, true) ~= nil or msg:find("|Hwctcopy:", 1, true) ~= nil
+        or msg:find("|H" .. ADDON_LINK_HEAD .. "copy:", 1, true) ~= nil
 end
 
 function ChatStreamFilter.hasOwnLink(msg)
-    return msg:find("|H" .. ADDON_LINK_HEAD, 1, true) ~= nil or ChatStreamFilter.hasLegacyLink(msg)
+    return msg:find("|H" .. ADDON_LINK_HEAD, 1, true) ~= nil or ChatStreamFilter.hasRetiredLink(msg)
 end
 
 function ChatStreamFilter.findLinkId(text)
     return text:match("|Haddon:EzWoW%-ChatTranslator:%a+:(%d+)") or text:match("|Hwctcopy:(%d+)") or text:match("|Hwct:(%d+)")
 end
 
+local NAMED_COLOR = "|cn[%w_]+:"
+
 function ChatStreamFilter.cleanCodes(msg)
+    msg = msg:gsub(NAMED_COLOR, "")
     msg = msg:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
     msg = msg:gsub("|T.-|t", ""):gsub("|A.-|a", "")
     -- Protected text (|K...|k, e.g. names in bridged community chat) is
@@ -115,12 +119,13 @@ function ChatStreamFilter.cacheLine(lineID, value)
     lineCache[lineID] = value
 end
 
-function ChatStreamFilter.injectClickableCopyLinks(msg, id)
+function ChatStreamFilter.injectHoverLinks(msg, id)
     local outputList, index = {}, 1
     while index <= #msg do
         local rest = msg:sub(index)
         local code = rest:match("^|H.-|h.-|h") or rest:match("^|T.-|t")
-            or rest:match("^|A.-|a") or rest:match("^|c%x%x%x%x%x%x%x%x") or rest:match("^|r")
+            or rest:match("^|A.-|a") or rest:match("^" .. NAMED_COLOR)
+            or rest:match("^|c%x%x%x%x%x%x%x%x") or rest:match("^|r")
             or rest:match("^|K.-|k") or rest:match("^|n")
         if code then
             outputList[#outputList + 1] = code
@@ -132,7 +137,7 @@ function ChatStreamFilter.injectClickableCopyLinks(msg, id)
             until index > #msg or (msg:sub(index, index) == "|" and msg:sub(index, index + 1) ~= "||")
             local text = msg:sub(start, index - 1)
             if text:find("%S") then
-                outputList[#outputList + 1] = ChatStreamFilter.linkCode(LINK_COPY, id) .. text .. "|h"
+                outputList[#outputList + 1] = ChatStreamFilter.linkCode(LINK_GLOSS, id) .. text .. "|h"
             else
                 outputList[#outputList + 1] = text
             end
@@ -213,25 +218,18 @@ local CHANNEL_KIND = {
 }
 ns.CHANNEL_KIND = CHANNEL_KIND
 
-function ChatStreamFilter.copyOnly(msg, author)
-    if not ns.db.chat.copyAll then return nil end
-    if ChatStreamFilter.hasOwnLink(msg) then return nil end
-    local id = ChatStreamFilter.newEntry(ChatStreamFilter.plainTextEntry(msg), nil, author)
-    return ChatStreamFilter.injectClickableCopyLinks(msg, id)
-end
-
 function ChatStreamFilter.processIncomingEntry(msg, author, event, guid)
     local savedDB = ns.db
     if not savedDB or not savedDB.chat.enabled or type(msg) ~= "string" or msg == "" then return nil end
     if ChatStreamFilter.hasOwnLink(msg) then return nil end
     local kind = event and CHANNEL_KIND[event]
-    if kind and savedDB.chat.channels and savedDB.chat.channels[kind] == false then return ChatStreamFilter.copyOnly(msg, author) end
+    if kind and savedDB.chat.channels and savedDB.chat.channels[kind] == false then return end
     ns.status.seen = ns.status.seen + 1
     if savedDB.chat.skipSelf and type(author) == "string" and author ~= "" then
-        if isOwnSender(author, guid) then return ChatStreamFilter.copyOnly(msg, author) end
+        if isOwnSender(author, guid) then return end
     end
     local lang = detectDominantScriptLang(ChatStreamFilter.detectText(msg))
-    if not lang then return ChatStreamFilter.copyOnly(msg, author) end
+    if not lang then return end
     local targetKey = ns.ResolveTargetLanguageCode()
     local own = NATIVE_LATIN_WORDS[ns.SAME_SOURCE[targetKey]] or NATIVE_LATIN_WORDS[ns.CLIENT_TARGET]
     -- a short French or German line ("tu") can match the Spanish glossary;
@@ -239,7 +237,7 @@ function ChatStreamFilter.processIncomingEntry(msg, author, event, guid)
     local spanish = lang == "es" and own and own ~= NATIVE_LATIN_WORDS.es
     if own and (lang == "en" or spanish) then
         local text = ChatStreamFilter.detectText(msg)
-        if not spanish and (text:find(NATIVE_LATIN_MARK) or text:find(NATIVE_LATIN_SIGN)) then return ChatStreamFilter.copyOnly(msg, author) end
+        if not spanish and (text:find(NATIVE_LATIN_MARK) or text:find(NATIVE_LATIN_SIGN)) then return end
         local hits, strong, words, esWords = 0, 0, 0, 0
         for word in text:lower():gmatch("[%a\192-\244][%a\128-\244]*") do
             words = words + 1
@@ -249,7 +247,7 @@ function ChatStreamFilter.processIncomingEntry(msg, author, event, guid)
             end
             if spanish and NATIVE_LATIN_WORDS.es[word] and not WEAK_LATIN_WORDS[word] then esWords = esWords + 1 end
         end
-        if esWords == 0 and (hits >= 2 or (strong >= 1 and words <= 3)) then return ChatStreamFilter.copyOnly(msg, author) end
+        if esWords == 0 and (hits >= 2 or (strong >= 1 and words <= 3)) then return end
     end
 
     local clean = ChatStreamFilter.detectText(msg):gsub("||", "|")
@@ -257,25 +255,25 @@ function ChatStreamFilter.processIncomingEntry(msg, author, event, guid)
     -- an "English" line these readers' glossary barely knows ("bonjour",
     -- "alles klar") is their own language: no tag and no partial gloss
     if own and lang == "en" and (greenVal.foreignFound == 0 or greenVal.cover < (savedDB.chat.minCover or 40)) then
-        return ChatStreamFilter.copyOnly(msg, author)
+        return
     end
-    if greenVal.foreignFound == 0 and (ns.SAME_SOURCE[targetKey] == lang or not savedDB.chat.langs[lang]) then return ChatStreamFilter.copyOnly(msg, author) end
+    if greenVal.foreignFound == 0 and (ns.SAME_SOURCE[targetKey] == lang or not savedDB.chat.langs[lang]) then return end
     
-    if ns.SAME_SOURCE[targetKey] == lang and (greenVal.foreignChars or 0) < 3 then return ChatStreamFilter.copyOnly(msg, author) end
+    if ns.SAME_SOURCE[targetKey] == lang and (greenVal.foreignChars or 0) < 3 then return end
     -- a line mostly in the reader's own script with a few foreign words
     -- ("체력 or 마나 or 기타"): written by someone who speaks it, left alone
     if ns.SAME_SOURCE[targetKey] == lang then
         local ownPattern = OWN_SCRIPT[lang]
         if ownPattern then
             local _, own = clean:gsub(ownPattern, "")
-            if own >= 2 * (greenVal.foreignChars or 0) then return ChatStreamFilter.copyOnly(msg, author) end
+            if own >= 2 * (greenVal.foreignChars or 0) then return end
         end
     end
     -- a translation that reads the same as the line itself is not shown again
     -- (a line in the reader's own language with words like "PvP" kept as they are)
     local function squash(s) return (tostring(s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("[%s%p]", ""):lower()) end
     local sameText = squash(greenVal.plain) == squash(clean)
-    if sameText and ns.SAME_SOURCE[targetKey] == lang then return ChatStreamFilter.copyOnly(msg, author) end
+    if sameText and ns.SAME_SOURCE[targetKey] == lang then return end
     if not savedDB.chat.langs[lang] or ns.SAME_SOURCE[targetKey] == lang then
         for _, sourceVal in ipairs({"en", "es", "de", "fr", "ru", "zh", "ja", "ko"}) do
             if greenVal.languages[sourceVal] and savedDB.chat.langs[sourceVal] and ns.SAME_SOURCE[targetKey] ~= sourceVal then lang = sourceVal; break end
@@ -287,11 +285,7 @@ function ChatStreamFilter.processIncomingEntry(msg, author, event, guid)
     entryList[id].glossTarget = targetKey
     entryList[id].glossText = ChatStreamFilter.detectText(msg):gsub("||", "|")
     if ns.RecordUnknownChat then ns.RecordUnknownChat(plainText, lang, greenVal) end
-    local body, wrapped = ChatStreamFilter.injectClickableCopyLinks(msg, id), true
-    if savedDB.chat.hoverAll and not msg:find("|", 1, true) then
-        body = ChatStreamFilter.linkCode(LINK_GLOSS, id) .. msg .. "|h"
-        wrapped = true
-    end
+    local body = savedDB.chat.hoverAll and ChatStreamFilter.injectHoverLinks(msg, id) or msg
     local tag = ""
     if savedDB.chat.tag then
         tag = ("|cff%s%s[%s]|h|r "):format(TAG_COLOR[lang], ChatStreamFilter.linkCode(LINK_GLOSS, id), L.tag[lang])
@@ -303,10 +297,10 @@ function ChatStreamFilter.processIncomingEntry(msg, author, event, guid)
         local conflict = (hanSource and targetKey == "ko") or (lang == "ko" and (targetKey == "zhCN" or targetKey == "zhTW"))
         if conflict then
             local meaning = (hanSource and greenVal.plainNoCJK or greenVal.plain):gsub("|", "||")
-            separate = ChatStreamFilter.injectClickableCopyLinks(("    |cff88dd88↳ %s|r"):format(meaning), id)
+            separate = ("    |cff88dd88↳ %s|r"):format(meaning)
         else
             local meaning = greenVal.plain:gsub("|", "||")
-            suffix = ChatStreamFilter.injectClickableCopyLinks((" |cff88dd88(%s)|r"):format(meaning), id)
+            suffix = (" |cff88dd88(%s)|r"):format(meaning)
         end
     end
     ns.status.tagged = ns.status.tagged + 1
@@ -338,8 +332,8 @@ local hooked = setmetatable({}, { __mode = "k" })
 local SEPARATE_SCAN = 40
 local SEPARATE_MAX = 200
 
--- True when one of the newest lines of the frame carries the link id.
-function ChatStreamFilter.frameShowsLink(frame, id, skipText)
+-- Match the source text when neither the language tag nor hover links are enabled.
+function ChatStreamFilter.frameShowsLink(frame, id, skipText, sourceText)
     if type(frame.GetNumMessages) ~= "function" or type(frame.GetMessageInfo) ~= "function" then return true end
     local count = frame:GetNumMessages()
     if type(count) ~= "number" or hasSecret(count) then return true end
@@ -347,7 +341,10 @@ function ChatStreamFilter.frameShowsLink(frame, id, skipText)
     if last < 1 then last = 1 end
     for index = count, last, -1 do
         local text = frame:GetMessageInfo(index)
-        if safeString(text) and text ~= skipText and ChatStreamFilter.findLinkId(text) == id then return true end
+        if safeString(text) and text ~= skipText then
+            if id and ChatStreamFilter.findLinkId(text) == id then return true end
+            if not id and text:find(sourceText, 1, true) then return true end
+        end
     end
     return false
 end
@@ -357,7 +354,7 @@ function ChatStreamFilter.flushSeparate(frame)
     separatePendingByFrame[frame] = nil
     if not pending then return end
     for _, item in ipairs(pending.list) do
-        local isCallOk, shown = pcall(ChatStreamFilter.frameShowsLink, frame, item.id, item.text)
+        local isCallOk, shown = pcall(ChatStreamFilter.frameShowsLink, frame, item.id, item.text, item.sourceText)
         if not isCallOk then ChatStreamFilter.noteError(shown) shown = false end
         if shown then
             local addOk, err = pcall(frame.AddMessage, frame, item.text)
@@ -370,7 +367,7 @@ function ChatStreamFilter.queueSeparate(frame, outputList, separate)
     if not frame or type(frame.AddMessage) ~= "function" then return end
     if not (C_Timer and C_Timer.After) then return end
     local id = ChatStreamFilter.findLinkId(outputList)
-    if not id then return end
+    local sourceKey = id or outputList
     -- A window opened since the last pass gets its hover handlers next frame.
     if not hooked[frame] then ChatStreamFilter.queueBindAll() end
     local pending = separatePendingByFrame[frame]
@@ -379,9 +376,9 @@ function ChatStreamFilter.queueSeparate(frame, outputList, separate)
         separatePendingByFrame[frame] = pending
         C_Timer.After(0, function() ChatStreamFilter.flushSeparate(frame) end)
     end
-    if pending.ids[id] or #pending.list >= SEPARATE_MAX then return end
-    pending.ids[id] = true
-    pending.list[#pending.list + 1] = { id = id, text = separate }
+    if pending.ids[sourceKey] or #pending.list >= SEPARATE_MAX then return end
+    pending.ids[sourceKey] = true
+    pending.list[#pending.list + 1] = { id = id, text = separate, sourceText = outputList }
 end
 
 function ChatStreamFilter.handleChatMessageEvent(self, event, msg, author, ...)
@@ -396,7 +393,7 @@ function ChatStreamFilter.handleChatMessageEvent(self, event, msg, author, ...)
     local settings = activeCfg and table.concat({tostring(ns.ResolveTargetLanguageCode()), tostring(activeCfg.enabled), tostring(activeCfg.inline),
         tostring(activeCfg.minCover), tostring(activeCfg.tag), tostring(activeCfg.hoverAll), tostring(activeCfg.skipSelf),
         tostring(activeCfg.langs.ko), tostring(activeCfg.langs.zh), tostring(activeCfg.langs.ja), tostring(activeCfg.langs.ru), tostring(activeCfg.langs.en), tostring(activeCfg.langs.es), tostring(activeCfg.langs.de), tostring(activeCfg.langs.fr),
-        tostring(ns.customVersion or 0), tostring(activeCfg.copyAll),
+        tostring(ns.customVersion or 0),
         tostring((activeCfg.channels or {}).public), tostring((activeCfg.channels or {}).say),
         tostring((activeCfg.channels or {}).guild), tostring((activeCfg.channels or {}).group),
         tostring((activeCfg.channels or {}).whisper)}, ":")
@@ -482,8 +479,6 @@ function ChatStreamFilter.presentGloss(owner, id)
     else
         GameTooltip:AddLine(L.noTerms, 0.655, 0.725, 0.773)
     end
-    GameTooltip:AddLine(" ")
-    GameTooltip:AddLine(L.clickHint, 0.655, 0.725, 0.773)
     if ns.ResolveTargetLanguageCode() == "ko" then
         local activeCfg = ns.db.chat
         local reason = not activeCfg.inline and "풀이 표시 꺼짐" or (greenVal.found == 0 and "인식한 표현 없음")
@@ -497,17 +492,15 @@ end
 
 -----------------------------------------------------------------------------
 -- Legacy Link Cleanup
--- Lines printed by an older version (or restored by a chat-history addon after
--- /reload) can still carry the old private link types. Their entries are gone
--- after a reload, and the default click handler does not know those types, so
--- on clients using addon links they are turned back into plain text in the
--- chat history. Skipped silently when the chat frame cannot rewrite history.
+-- Restored chat history can contain retired copy links and old private link
+-- types. Strip their markup when the chat frame supports rewriting history.
 -- Without an AddMessage hook the history is checked when a window is first
 -- bound and a few times after login (when restored lines arrive). The history
 -- is only read first; it is rewritten only when an old link is really there.
 -----------------------------------------------------------------------------
 function ChatStreamFilter.stripLegacyLinks(text)
-    return (text:gsub("|Hwctcopy:%d+|h(.-)|h", "%1"):gsub("|Hwct:%d+|h(.-)|h", "%1"))
+    return (text:gsub("|Hwctcopy:%d+|h(.-)|h", "%1"):gsub("|Hwct:%d+|h(.-)|h", "%1")
+        :gsub("|Haddon:EzWoW%-ChatTranslator:copy:%d+|h(.-)|h", "%1"))
 end
 
 function ChatStreamFilter.hasLegacyHistory(frame)
@@ -516,7 +509,7 @@ function ChatStreamFilter.hasLegacyHistory(frame)
     if type(count) ~= "number" or hasSecret(count) then return false end
     for index = 1, count do
         local text = frame:GetMessageInfo(index)
-        if safeString(text) and ChatStreamFilter.hasLegacyLink(text) then return true end
+        if safeString(text) and ChatStreamFilter.hasRetiredLink(text) then return true end
     end
     return false
 end
@@ -530,7 +523,7 @@ function ChatStreamFilter.sweepLegacyLinks(frame)
     if not found then return end
     local isCallOk, err = pcall(frame.TransformMessages, frame, function(entry)
         local message = type(entry) == "table" and entry.message
-        return safeString(message) and ChatStreamFilter.hasLegacyLink(message) or false
+        return safeString(message) and ChatStreamFilter.hasRetiredLink(message) or false
     end, function(entry)
         if type(entry) == "table" and safeString(entry.message) then
             entry.message = ChatStreamFilter.stripLegacyLinks(entry.message)
@@ -579,10 +572,7 @@ function ChatStreamFilter.bindFrame(frame)
     frame:HookScript("OnHyperlinkEnter", function(self, link)
         if not safeString(link) then return end
         local action, id = ChatStreamFilter.parseLink(link)
-        if action == LINK_COPY then
-            local recordEntry = id and entryList[id]
-            if recordEntry and recordEntry.lang then ChatStreamFilter.presentGloss(self, id) end
-        elseif action == LINK_GLOSS then
+        if action == LINK_GLOSS then
             if id then ChatStreamFilter.presentGloss(self, id) end
         elseif action == LINK_UNKNOWN or action == LINK_COMMENTS then
             return
@@ -784,7 +774,7 @@ function ns.OpenCopyableChatDialog(text, title, hint, keepOpen)
     copy.scroll:SetVerticalScroll(0)
     copy.text = text
     copy.keepOpen = keepOpen and true or false
-    copy.title:SetText(title or L.copyTitle)
+    copy.title:SetText(title or "EzWoW - Chat Translator")
     copy.title:SetTextColor(0.478, 0.855, 0.831)
     ns.UIKit:ElevateModal(copy, 260)
     copy.box:SetFrameLevel(copy:GetFrameLevel() + 4)
@@ -801,10 +791,9 @@ end
 -----------------------------------------------------------------------------
 -- Bind Item Ref
 -----------------------------------------------------------------------------
--- Clicking a translation or copy link opens the copy box for that chat line.
+-- Only the explicit report links have a click action.
 function ChatStreamFilter.activateLink(link)
-    local action, id = ChatStreamFilter.parseLink(link)
-    if not action then return false end
+    local action = ChatStreamFilter.parseLink(link)
     if action == LINK_UNKNOWN then
         if ns.ShowUnknownChat then ns.ShowUnknownChat() end
         return true
@@ -813,9 +802,7 @@ function ChatStreamFilter.activateLink(link)
         if ns.COMMENTS_URL then ns.OpenCopyableChatDialog(ns.COMMENTS_URL, L.commentsCopyTitle) end
         return true
     end
-    local recordEntry = id and entryList[id]
-    if recordEntry then ns.OpenCopyableChatDialog(recordEntry.text) end
-    return true
+    return false
 end
 
 local lastHandledLink, lastHandledAt
@@ -862,7 +849,7 @@ function ChatStreamFilter.afterItemRef(link, text, button, chatFrame)
         lastHandledLink, lastHandledAt = nil, nil
         if handled then return end
         if not legacy then ChatStreamFilter.activateLink(link) end
-        if ItemRefTooltip and ItemRefTooltip.IsShown and ItemRefTooltip:IsShown() then
+        if legacy and ItemRefTooltip and ItemRefTooltip.IsShown and ItemRefTooltip:IsShown() then
             pcall(ItemRefTooltip.Hide, ItemRefTooltip)
         end
         return

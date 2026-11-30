@@ -6951,4 +6951,99 @@ compound=주둔지=compound
 moon=달=moon
 glade=숲속 빈터=glade
 moon glade=달의 숲=Moonglade
+regen=회복=regenerate
+questie=Questie=Questie
+polestar=북극성=pole star
+punch=주먹질=punch
+statues=조각상들=statues
+transmute=변환=transmute
+knock=밀쳐내다=knock
+prist=사제=priest
+equal=동등하다=equal
+gnomregan=놈리건=Gnomeregan
+goodgood=좋아요=very good
+oki=알겠어요=okay
+repair=수리=repair
+need repair=수리 필요=need repairs
+replace=교체=replace
+stairs=계단=stairs
+theres=~이 있다=there is
+trolls=트롤들=trolls
+tx=고마워=thanks
+tyty=정말 고마워=thanks a lot
+voodoo-infused=부두 마력이 깃든=voodoo-infused
+etc=등등=etc.
+bonuses=보너스들=bonuses
+icy=얼음의=icy
+spellblasting=주문 피해 증가=spellblasting
+bracer=손목 보호구=bracers
+insight=통찰=insight
+necklaces=목걸이들=necklaces
+recovery=회복=recovery
+instant=즉시=instant
+destination=목적지=destination
+kills=처치 수=kills
+necks=목걸이들=necklaces
+dragonscale=용비늘=dragonscale
+ironfeather=무쇠깃털=ironfeather
+living=살아 있는=living
+manaburn=마나 연소=Mana Burn
+options=선택지=options
+timbermaw=나무구렁=Timbermaw
+added=추가됨=added
+agrro=어그로=aggro
+aplz=제발=please
+assasin=암살자=assassin
+bleedings=출혈=bleeding
+burn=불태우다=burn
+cia=또 봐=see you
+enchancter=마법부여사=enchanter
+entchant=마법부여=enchant
+explosives=폭발물=explosives
+fail=실패=fail
+faster=더 빠르게=faster
+gemm=보석=gem
+ggs=수고했어요=good games
+harder=더 어렵게=harder
+helpwith=도움이 필요함=help with
+hiho=안녕하세요=hello
+hmm=흠=hmm
+hvae=가지고 있다=have
+idiot=바보=idiot
+locking=잠그기=locking
+lockingpicking=자물쇠 따기=lockpicking
+noice=좋다=nice
+oke=알겠어요=okay
+poisoned=중독됨=poisoned
+prefer=선호하다=prefer
+puppys=강아지들=puppies
+pyron=파이론=Pyron
+rouge=도적=rogue
+sadly=아쉽게도=sadly
+shp=배=ship
+spider=거미=spider
+stunned=기절함=stunned
+tariner=훈련사=trainer
+ticking=주기적으로 적용 중=ticking
+unfair=불공평하다=unfair
+wall=벽=wall
+winter=겨울=winter
+wjen=언제=when
+wolfs=늑대들=wolves
+wtv=아무거나=whatever
+alerts=알림=alerts
+drinks plz=음료 좀 주세요=drinks please
+full regen=회복 완료=fully regenerated
+hasve=가지고 있다=have
+helpo=도와줘=help
+lf locking=자물쇠 따는 사람 구함=looking for a lockpicker
+lf lockingpicking=자물쇠 따는 사람 구함=looking for a lockpicker
+mdr=ㅋㅋ=lol
+ncie=좋다=nice
+shhep=양 변이=polymorph
+guzzler=험상궂은 주정뱅이 선술집=Grim Guzzler
+grade=등급=grade
+ea=개당=each
+findparty=파티 찾기=looking for party
+hook=갈고리=hook
 ]=]

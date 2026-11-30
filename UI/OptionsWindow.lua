@@ -283,7 +283,6 @@ function SettingsDialog.constructMainFrame()
     SettingsDialog.check(containerFrame, function() return L.optTag end, LEFT, y, function() return savedDB.chat.tag end, function(v) savedDB.chat.tag = v end, LW); y = y - ROW
     SettingsDialog.check(containerFrame, function() return L.optHover end, LEFT, y, function() return savedDB.chat.hoverAll end, function(v) savedDB.chat.hoverAll = v end, LW); y = y - ROW
     SettingsDialog.check(containerFrame, function() return L.optSelf end, LEFT, y, function() return savedDB.chat.skipSelf end, function(v) savedDB.chat.skipSelf = v end, LW); y = y - ROW
-    SettingsDialog.check(containerFrame, function() return L.optCopyAll end, LEFT, y, function() return savedDB.chat.copyAll end, function(v) savedDB.chat.copyAll = v end, LW); y = y - ROW
     SettingsDialog.check(containerFrame, function() return L.optPlayerTip end, LEFT, y, function() return savedDB.chat.playerTip ~= false end, function(v) savedDB.chat.playerTip = v end, LW); y = y - ROW - 4
     SettingsDialog.createMutedNoteLabel(containerFrame, "chatNote", LEFT + 4, y); y = y - 30
     local leftBottom = y
@@ -310,15 +309,11 @@ function SettingsDialog.constructMainFrame()
     end
     y = y - 8
 
-    SettingsDialog.createSectionHeaderLabel(containerFrame, "secTooltip", RIGHT, y); y = y - 26
-    SettingsDialog.check(containerFrame, function() return L.optTooltip end, RIGHT, y, function() return savedDB.tooltip.enabled end, function(v) savedDB.tooltip.enabled = v end, LW); y = y - ROW
+    SettingsDialog.createSectionHeaderLabel(containerFrame, "secMisc", RIGHT, y); y = y - 26
     SettingsDialog.check(containerFrame, function() return L.optCollect end, RIGHT, y, function() return savedDB.tooltip.collect end, function(v)
         savedDB.tooltip.collect = v
-        if ns.RestartBackgroundLexiconScan then ns.RestartBackgroundLexiconScan() end
-    end, LW); y = y - ROW - 4
-    SettingsDialog.createMutedNoteLabel(containerFrame, "tooltipNote", RIGHT + 4, y); y = y - 40
-
-    SettingsDialog.createSectionHeaderLabel(containerFrame, "secMisc", RIGHT, y); y = y - 26
+        ns.RestartBackgroundLexiconScan()
+    end, LW); y = y - ROW
     SettingsDialog.check(containerFrame, function() return L.optMinimap end, RIGHT, y, function() return savedDB.minimap.show ~= false end, function(v)
         savedDB.minimap.show = v
         if ns.UpdateMinimapButton then ns.UpdateMinimapButton() end
@@ -330,7 +325,7 @@ function SettingsDialog.constructMainFrame()
     bottom = bottom - 10
     local tools = {
         { "btnUnknown", function() if ns.ShowUnknownChat then ns.ShowUnknownChat() end end },
-        { "btnCollected", function() if ns.ShowCollected then ns.ShowCollected() end end },
+        { "btnCollected", function() ns.ShowCollected() end },
         { "btnStatus", function() if ns.PrintStatus then ns.PrintStatus() end end },
         { "btnHelp", function() if ns.ShowHelp then ns.ShowHelp() end end },
     }
@@ -443,7 +438,7 @@ SlashCmdList.EZWOWCHATTRANSLATOR = function(raw)
     end
     if cmd == "collect" or cmd == "수집" then
         if rest == "" or rest == "clear" or rest == "초기화" or rest == "reset" then
-            if ns.HandleTooltipCollectCommand then ns.HandleTooltipCollectCommand(rest) end
+            ns.HandleTooltipCollectCommand(rest)
             return
         end
     end
@@ -490,7 +485,7 @@ function SettingsDialog.registerPanel()
     hint:SetTextColor(0.655, 0.725, 0.773)
 
     function panelFrame:RefreshTexts()
-        desc:SetText(L.panelDesc or "Translates foreign chat and untranslated item/spell tooltips using a built-in WoW dictionary.")
+        desc:SetText(L.panelDesc or "Translates foreign chat using a built-in WoW dictionary.")
         buttonWidget:SetText(L.panelBtn or ((SETTINGS or "Settings") .. " (/ezct)"))
         hint:SetText(L.panelHint or "Type /ezct in chat to open settings.")
     end

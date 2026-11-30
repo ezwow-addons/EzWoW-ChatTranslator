@@ -3736,4 +3736,5 @@ zut=헐=damn
 êtes=~이다(너희)=are
 être=~이다=be
 œil=눈=eye
+crépuscule=황혼=twilight
 ]=]

@@ -3786,4 +3786,20 @@ züchtigung=응징=chastise
 üblich=평소의=usual
 übrig=여분=over, spare
 übrigens=그런데=by the way
+abenteuer=모험=adventure
+mitstreiter=동료=fellow fighters
+motivierte=의욕 있는=motivated
+schnapp=잡아=grab
+unbezahlte=미지불=unpaid
+unserer=우리의=our
+abgebogen=방향을 틀었다=turned
+beinen=다리=legs
+dankeschön=감사합니다=thank you
+falsach=틀렸다=wrong
+freischalten=잠금 해제=unlock
+gesucht=찾는 중=looking for
+glaube=~라고 생각해=I think
+grade=방금=just now
+hin=그쪽으로=towards there
+jemadn=누군가=someone
 ]=]

@@ -8,7 +8,6 @@ local type, pairs, ipairs, tonumber, tostring, select, pcall = type, pairs, ipai
 local LocaleOptionsText = ns.LocaleOptionsText or {}
 ns.LocaleOptionsText = LocaleOptionsText
 
-ns.DEFAULTS.chat.copyAll = true        
 ns.DEFAULTS.chat.playerTip = true      
 ns.DEFAULTS.chat.channels = { public = true, say = true, guild = true, group = true, whisper = true }
 ns.DEFAULTS.minimap = { show = true, angle = 205 }
@@ -16,7 +15,6 @@ ns.DEFAULTS.custom = {}
 
 local resolveOptionsLocaleText = {
     ko = {
-        optCopyAll = "모든 메시지 클릭해서 복사 (번역 안 하는 메시지 포함)",
         secLangs = "번역할 언어", secChannels = "번역할 채널", secMisc = "기타",
         chPublic = "공개 채널 (거래·파티찾기·공용)", chSay = "일반 대화·외치기", chGuild = "길드·관리자",
         chGroup = "파티·공격대·인스턴스", chWhisper = "귓속말",
@@ -27,7 +25,7 @@ local resolveOptionsLocaleText = {
         langsShort = "번역할 언어 (현지 언어는 제외)",
         sameLang = "현지 언어",
         minimapTip = "왼쪽 클릭: 설정 열기/닫기\n오른쪽 클릭: 미등록 표현 보기\n드래그: 아이콘 위치 이동",
-        panelDesc = "다국어 채팅과 미번역 아이템·주문 툴팁을 내장 와우 용어 사전으로 번역해 표시합니다.",
+        panelDesc = "다국어 채팅을 내장 와우 용어 사전으로 번역합니다.",
         panelBtn = "설정 (/ezct)",
         panelHint = "채팅창에 /ezct 또는 /번역을 입력해도 열립니다.",
         unknownEmpty = "아직 수집된 미등록 표현이 없습니다.",
@@ -50,7 +48,6 @@ local resolveOptionsLocaleText = {
         helpTitle = "명령어 목록",
     },
     en = {
-        optCopyAll = "Click any message to copy it (even untranslated)",
         secLangs = "Languages to translate", secChannels = "Channels to translate", secMisc = "Other",
         chPublic = "Public channels (Trade, LFG, General)", chSay = "Say and yell", chGuild = "Guild and officer",
         chGroup = "Party, raid and instance", chWhisper = "Whispers",
@@ -62,7 +59,7 @@ local resolveOptionsLocaleText = {
         langsShort = "Languages to translate (local language excluded)",
         sameLang = "local language",
         minimapTip = "Left-click: Open/close settings\nRight-click: Unknown expressions\nDrag: Move icon",
-        panelDesc = "Translates foreign chat and untranslated item/spell tooltips using a built-in WoW dictionary.",
+        panelDesc = "Translates foreign chat using a built-in WoW dictionary.",
         panelBtn = "Settings (/ezct)",
         panelHint = "Type /ezct in chat to open settings.",
         unknownEmpty = "No unknown expressions collected yet.",
@@ -85,7 +82,6 @@ local resolveOptionsLocaleText = {
         helpTitle = "Commands",
     },
     zhCN = {
-        optCopyAll = "点击任何消息都可复制（包括未翻译的）",
         secLangs = "要翻译的语言", secChannels = "要翻译的频道", secMisc = "其他",
         chPublic = "公共频道（交易、寻求组队、综合）", chSay = "说话和大喊", chGuild = "公会和官员",
         chGroup = "小队、团队和副本", chWhisper = "密语",
@@ -95,7 +91,7 @@ local resolveOptionsLocaleText = {
         langsShort = "要翻译的语言（排除本地语言）",
         sameLang = "本地语言",
         minimapTip = "左键：打开/关闭设置\n右键：查看未登记词语\n拖动：移动按钮",
-        panelDesc = "使用内置魔兽世界词典翻译外语聊天与未翻译的物品/法术提示。",
+        panelDesc = "使用内置魔兽世界词典翻译外语聊天。",
         panelBtn = "设置 (/ezct)",
         panelHint = "在聊天框输入 /ezct 也可打开设置。",
         unknownEmpty = "尚未收集到未登记表达。",
@@ -118,7 +114,6 @@ local resolveOptionsLocaleText = {
         helpTitle = "命令列表",
     },
     ja = {
-        optCopyAll = "どのメッセージもクリックでコピー（未翻訳も含む）",
         secLangs = "翻訳する言語", secChannels = "翻訳するチャンネル", secMisc = "その他",
         chPublic = "公開チャンネル（取引・LFG・全般）", chSay = "発言・叫び", chGuild = "ギルド・オフィサー",
         chGroup = "パーティ・レイド・インスタンス", chWhisper = "ささやき",
@@ -128,7 +123,7 @@ local resolveOptionsLocaleText = {
         langsShort = "翻訳する言語（翻訳先の言語は除外）",
         sameLang = "翻訳先の言語",
         minimapTip = "左クリック：設定を開く/閉じる\n右クリック：未登録の表現を表示\nドラッグ：ボタンを移動",
-        panelDesc = "内蔵のWoW用語辞書で外国語チャットや未翻訳のアイテム・呪文ツールチップを翻訳します。",
+        panelDesc = "内蔵のWoW用語辞書で外国語チャットを翻訳します。",
         panelBtn = "設定 (/ezct)",
         panelHint = "チャット欄に /ezct と入力しても開けます。",
         unknownEmpty = "まだ収集された未登録の表現はありません。",
@@ -151,7 +146,6 @@ local resolveOptionsLocaleText = {
         helpTitle = "コマンド一覧",
     },
     ru = {
-        optCopyAll = "Копировать любое сообщение щелчком",
         secLangs = "Переводить с языков", secChannels = "Переводить каналы", secMisc = "Прочее",
         chPublic = "Общие каналы (торговля, поиск группы)", chSay = "Сказать и крик", chGuild = "Гильдия и офицеры",
         chGroup = "Группа, рейд, подземелье", chWhisper = "Шёпот",
@@ -161,7 +155,7 @@ local resolveOptionsLocaleText = {
         langsShort = "Переводить с языков (кроме родного)",
         sameLang = "родной язык",
         minimapTip = "ЛКМ: открыть/закрыть настройки\nПКМ: неизвестные выражения\nПеретаскивание: переместить",
-        panelDesc = "Переводит иноязычный чат и непереведённые подсказки предметов и заклинаний с помощью встроенного словаря WoW.",
+        panelDesc = "Переводит иноязычный чат с помощью встроенного словаря WoW.",
         panelBtn = "Настройки (/ezct)",
         panelHint = "Введите /ezct в чате, чтобы открыть настройки.",
         unknownEmpty = "Неизвестные выражения ещё не собраны.",
@@ -183,22 +177,19 @@ local resolveOptionsLocaleText = {
         help = "/ezct - настройки\n/ezct on|off - вкл/выкл перевод чата\n/ezct lang <код|auto> - сменить язык\n/ezct en текст - перевести своё сообщение (en, de, fr, es, ru, zh, tw, ja, ko)\n/ezct search слово - поиск по словарю\n/ezct add слово=значение - добавить слово\n/ezct del слово - удалить\n/ezct list - ваши слова\n/ezct unknown - неизвестные выражения чата\n/ezct collect - непереведённые фразы подсказок\n/ezct status - статус\n/ezct test текст - проверка",
         helpTitle = "Команды",
         
-        optTooltip = "Переводить описания предметов и заклинаний",
         optHover = "Подсказка при наведении на сообщение",
     },
     es = {
-        optCopyAll = "Clic en cualquier mensaje para copiarlo",
         secLangs = "Idiomas que traducir", secChannels = "Canales que traducir", secMisc = "Otros",
         chPublic = "Canales públicos (Comercio, Buscar grupo)", chSay = "Decir y gritar", chGuild = "Hermandad y oficiales",
         chGroup = "Grupo, banda e instancia", chWhisper = "Susurros",
         optPlayerTip = "Info del personaje en nombres (Mayús+clic)",
-        optTooltip = "Traducir descripciones de objetos y hechizos",
         optMinimap = "Mostrar botón del minimapa",
         btnUnknown = "Desconocidas", btnCollected = "Recopiladas", btnStatus = "Copiar estado", btnHelp = "Comandos",
         langsShort = "Idiomas que traducir (sin el idioma local)",
         sameLang = "idioma local",
         minimapTip = "Clic izquierdo: abrir/cerrar ajustes\nClic derecho: expresiones desconocidas\nArrastrar: mover el botón",
-        panelDesc = "Traduce el chat en otros idiomas y las descripciones de objetos y hechizos mediante un diccionario integrado de WoW.",
+        panelDesc = "Traduce el chat en otros idiomas mediante un diccionario integrado de WoW.",
         panelBtn = "Ajustes (/ezct)",
         panelHint = "Escribe /ezct en el chat para abrir los ajustes.",
         unknownEmpty = "Aún no se han recopilado expresiones desconocidas.",
@@ -221,18 +212,16 @@ local resolveOptionsLocaleText = {
         helpTitle = "Comandos",
     },
     de = {
-        optCopyAll = "Nachrichten per Klick kopieren (auch nicht übersetzte)",
         secLangs = "Zu übersetzende Sprachen", secChannels = "Zu übersetzende Kanäle", secMisc = "Sonstiges",
         chPublic = "Öffentliche Kanäle (Handel, SNG, Allgemein)", chSay = "Sagen und Schreien", chGuild = "Gilde und Offizier",
         chGroup = "Gruppe, Schlachtzug und Instanz", chWhisper = "Flüstern",
         optPlayerTip = "Charakter-Info bei Namen (Umschalt+Klick)",
-        optTooltip = "Objekt- und Zauberbeschreibungen übersetzen",
         optMinimap = "Minikarten-Button anzeigen",
         btnUnknown = "Unbekannte", btnCollected = "Gesammelte", btnStatus = "Status kopieren", btnHelp = "Befehle",
         langsShort = "Zu übersetzende Sprachen (ohne Zielsprache)",
         sameLang = "Zielsprache",
         minimapTip = "Linksklick: Einstellungen öffnen/schließen\nRechtsklick: Unbekannte Ausdrücke\nZiehen: Button verschieben",
-        panelDesc = "Übersetzt fremdsprachigen Chat sowie nicht übersetzte Gegenstands- und Zauber-Tooltips mit einem integrierten WoW-Wörterbuch.",
+        panelDesc = "Übersetzt fremdsprachigen Chat mit einem integrierten WoW-Wörterbuch.",
         panelBtn = "Einstellungen (/ezct)",
         panelHint = "Gib /ezct im Chat ein, um die Einstellungen zu öffnen.",
         unknownEmpty = "Noch keine unbekannten Ausdrücke gesammelt.",
@@ -255,18 +244,16 @@ local resolveOptionsLocaleText = {
         helpTitle = "Befehle",
     },
     fr = {
-        optCopyAll = "Cliquer sur un message pour le copier (même non traduit)",
         secLangs = "Langues à traduire", secChannels = "Canaux à traduire", secMisc = "Autres",
         chPublic = "Canaux publics (Commerce, RdG, Général)", chSay = "Dire et crier", chGuild = "Guilde et officier",
         chGroup = "Groupe, raid et instance", chWhisper = "Chuchotements",
         optPlayerTip = "Infos personnage sur les noms (Maj+clic)",
-        optTooltip = "Traduire les descriptions d'objets et sorts",
         optMinimap = "Afficher le bouton de la minicarte",
         btnUnknown = "Inconnus", btnCollected = "Collectées", btnStatus = "Copier statut", btnHelp = "Commandes",
         langsShort = "Langues à traduire (sauf langue cible)",
         sameLang = "langue cible",
         minimapTip = "Clic gauche : ouvrir/fermer les options\nClic droit : expressions inconnues\nGlisser : déplacer le bouton",
-        panelDesc = "Traduit le chat multilingue et les infobulles d'objets ou de sorts non traduites grâce à un dictionnaire WoW intégré.",
+        panelDesc = "Traduit le chat multilingue grâce à un dictionnaire WoW intégré.",
         panelBtn = "Options (/ezct)",
         panelHint = "Tapez /ezct dans le chat pour ouvrir les options.",
         unknownEmpty = "Aucune expression inconnue collectée pour le moment.",
@@ -299,7 +286,7 @@ resolveOptionsLocaleText.zhTW.optPlayerTip, resolveOptionsLocaleText.zhTW.optMin
 resolveOptionsLocaleText.zhTW.btnUnknown, resolveOptionsLocaleText.zhTW.btnCollected, resolveOptionsLocaleText.zhTW.btnStatus, resolveOptionsLocaleText.zhTW.btnHelp = "未登記詞語", "收集的句子", "複製狀態", "指令"
 resolveOptionsLocaleText.zhTW.langsShort, resolveOptionsLocaleText.zhTW.sameLang = "要翻譯的語言（排除本地語言）", "本地語言"
 resolveOptionsLocaleText.zhTW.minimapTip = "左鍵：開啟/關閉設定\n右鍵：查看未登記詞語\n拖曳：移動按鈕"
-resolveOptionsLocaleText.zhTW.panelDesc = "使用內建魔獸世界詞典翻譯外語聊天與未翻譯的物品/法術提示。"
+resolveOptionsLocaleText.zhTW.panelDesc = "使用內建魔獸世界詞典翻譯外語聊天。"
 resolveOptionsLocaleText.zhTW.panelBtn = "設定 (/ezct)"
 resolveOptionsLocaleText.zhTW.panelHint = "在聊天框輸入 /ezct 也可開啟設定。"
 resolveOptionsLocaleText.zhTW.unknownEmpty = "尚未收集到未登記表達。"
@@ -321,7 +308,6 @@ resolveOptionsLocaleText.zhTW.toggleOff = "聊天翻譯：已關閉"
 resolveOptionsLocaleText.zhTW.collectedTitle, resolveOptionsLocaleText.zhTW.collectedEmpty = "收集的未翻譯提示句子：%d個（Ctrl+C複製）", "還沒有收集到句子。"
 resolveOptionsLocaleText.zhTW.help = "/ezct - 設定\n/ezct on|off - 開啟/關閉聊天翻譯\n/ezct lang <代碼|auto> - 切換目標語言\n/ezct en 句子 - 把你的訊息轉換為外語（en、de、fr、es、ru、zh、tw、ja、ko）\n/ezct search 詞語 - 搜尋內建詞典\n/ezct add 詞語=意思 - 新增自訂詞語\n/ezct del 詞語 - 刪除\n/ezct list - 自訂詞語列表\n/ezct unknown - 未登記的聊天表達\n/ezct collect - 未翻譯的提示句子\n/ezct status - 狀態\n/ezct test 句子 - 測試"
 resolveOptionsLocaleText.zhTW.helpTitle = "指令列表"
-resolveOptionsLocaleText.zhTW.optCopyAll = "點擊任何訊息都可複製（包括未翻譯的）"
 
 -- /ezct unknown: asks players to send the list in (their chat never reaches the developer)
 resolveOptionsLocaleText.ko.unknownSendHint = "이 내용을 애드온을 받은 곳의 댓글에 붙여 주시면 다음 업데이트 사전에 넣겠습니다."

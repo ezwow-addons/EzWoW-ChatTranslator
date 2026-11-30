@@ -289,9 +289,6 @@ function OutgoingChatComposer.assignChatEnabled(state)
     OutgoingChatComposer.printAddonChatMessage(state and (L.toggleOn or "Chat translation: ON") or (L.toggleOff or "Chat translation: OFF"))
 end
 
------------------------------------------------------------------------------
--- Show Collected
------------------------------------------------------------------------------
 function ns.ShowCollected()
     local lineList = {}
     for _, entryValue in pairs((ns.db and ns.db.collected) or {}) do lineList[#lineList + 1] = entryValue end

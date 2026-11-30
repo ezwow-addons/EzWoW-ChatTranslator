@@ -18,7 +18,13 @@ ns.COMMENTS_URL = "https://www.curseforge.com/wow/addons/wowchattranslator/comme
 local NOISE = {}
 for boxWidth in ("wzzwjc lxqwzn tdzz mmm ny hanxiao crownless encore ing esw golhamz qjqtk qudtls shiling ou bing oldguard vae victis azerothcompendium dungeonjournal showtooltip castsequence lua"):gmatch("%S+") do NOISE[boxWidth] = true end
 local URL_PARTS = { http = true, https = true, www = true, com = true, co = true, net = true, org = true, youtube = true, youtu = true, google = true, twitch = true, tv = true }
+
+local function resultSource()
+    return ns.SAME_SOURCE[ns.ResolveTargetLanguageCode()]
+end
+
 function UnknownTermLogger.usefulUnknown(lang, word)
+    if lang == resultSource() then return false end
     if type(word) ~= "string" or word == "" then return false end
     if NOISE[word] then return false end
     -- keyboard mashing ("asdf", "aaaa") and long joined-up settings words
@@ -30,7 +36,7 @@ function UnknownTermLogger.usefulUnknown(lang, word)
     -- pieces of web links ("https", "www", "gg/foreverwow", "com/watch") are not chat words
     if word:find("/", 1, true) or URL_PARTS[word] then return false end
     
-    if #word <= 1 or (#word == 3 and word:byte(1) >= 224) then return false end
+    if #word <= 1 or (lang == "en" and word:match("^%a%a$")) or (#word == 3 and word:byte(1) >= 224) then return false end
     if ns.LookupSlashCompoundTranslation and ns.LookupSlashCompoundTranslation(word, lang, "ko") then return false end
     if ns.MatchChatPhrasePattern and ns.MatchChatPhrasePattern(word, lang, "ko") then return false end
     local dictionaries = ns.Dict or {}
@@ -53,21 +59,25 @@ end
 -- them was written by someone who speaks it (e.g. a Korean guild ad with an
 -- English guild name), so its foreign words are names, not chat to learn.
 local OWN_SCRIPT = {
-    koKR = { "ko", "[\234-\237][\128-\191][\128-\191]" },
-    zhCN = { "zh", "[\228-\233][\128-\191][\128-\191]" },
-    zhTW = { "zh", "[\228-\233][\128-\191][\128-\191]" },
-    ruRU = { "ru", "[\208\209][\128-\191]" },
+    ko = "[\234-\237][\128-\191][\128-\191]",
+    zh = "[\228-\233][\128-\191][\128-\191]",
+    ru = "[\208\209][\128-\191]",
 }
-
-function UnknownTermLogger.writtenInOwnLanguage(text, lang)
-    local own = OWN_SCRIPT[GetLocale and GetLocale() or ""]
-    if not own or lang == own[1] then return false end
-    return text:find(own[2]) ~= nil
-end
 
 -- words inside <...>, {...}, [...], "..." and similar are guild, item or
 -- player names
 local NAME_BRACKETS = { "%b<>", "%b{}", "%b[]", "%b()", '"[^"]*"', "\227\128\140.-\227\128\141", "\194\171.-\194\187" }
+
+function UnknownTermLogger.writtenInOwnLanguage(text, lang)
+    local own = resultSource()
+    if own == lang then return true end
+    local pattern = OWN_SCRIPT[own]
+    if not pattern then return false end
+    -- An item or guild name can use the result language inside foreign chat.
+    for _, brackets in ipairs(NAME_BRACKETS) do text = text:gsub(brackets, " ") end
+    return text:find(pattern) ~= nil
+end
+
 function UnknownTermLogger.namesInBrackets(text)
     local names = {}
     for _, pattern in ipairs(NAME_BRACKETS) do
@@ -96,14 +106,15 @@ function ns.RecordUnknownChat(text, lang, gloss)
     end
     local inBrackets = UnknownTermLogger.namesInBrackets(text)
     
-    if ns.unknownCount == nil or ns.unknownCustom ~= ns.customVersion then
+    local own = resultSource()
+    if ns.unknownCount == nil or ns.unknownCustom ~= ns.customVersion or ns.unknownSource ~= own then
         local wordCount = 0
         for lookupKey in pairs(savedDB.words) do
             local sourceVal, term = lookupKey:match("^([^:]+):(.*)$")
             if sourceVal and UnknownTermLogger.usefulUnknown(sourceVal, term) then wordCount = wordCount + 1
             else savedDB.words[lookupKey] = nil end
         end
-        ns.unknownCount, ns.unknownCustom = wordCount, ns.customVersion
+        ns.unknownCount, ns.unknownCustom, ns.unknownSource = wordCount, ns.customVersion, own
     end
     local wordCount = ns.unknownCount
     local visitedMap = {}
@@ -136,7 +147,10 @@ function ns.ShowUnknownChat()
     local savedDB = ns.db and ns.db.unknownChat
     if type(savedDB) == "table" and savedDB.v ~= UNKNOWN_LIST_VERSION then savedDB = nil end
     local L = ns.L or {}
-    if not savedDB or not next(savedDB.words or {}) then ns.OpenCopyableChatDialog(L.unknownEmpty or (GetLocale and GetLocale() == "koKR" and "아직 수집된 미등록 표현이 없습니다." or "No unknown expressions collected yet.")) return end
+    if not savedDB or ns.CountUnknownChat() == 0 then
+        ns.OpenCopyableChatDialog(L.unknownEmpty or "No unknown expressions collected yet.", L.btnUnknown)
+        return
+    end
     local sorted = {}
     for word, totalCount in pairs(savedDB.words) do
         local lang, term = word:match("^([^:]+):(.*)$")
@@ -173,7 +187,8 @@ function ns.ShowUnknownChat()
 
         local body = text and text:gsub("%b[]", "")
         local greenVal = sourceVal and body and ns.TranslateChatMessageLine and ns.TranslateChatMessageLine(body, sourceVal, ns.ResolveTargetLanguageCode(), {outgoing=true})
-        if greenVal and UnknownTermLogger.containsUsefulUnknown(sourceVal, greenVal) then
+        if greenVal and not UnknownTermLogger.writtenInOwnLanguage(text, sourceVal)
+            and UnknownTermLogger.containsUsefulUnknown(sourceVal, greenVal) then
             retained[#retained + 1] = sample
             shown[#shown + 1] = sample
         end
