@@ -92,11 +92,23 @@ end
 local UNKNOWN_LIST_VERSION = 2
 local LATIN_TARGET = { de = true, fr = true, es = true }
 
+-- Central European letters (č ć š ž đ ř ě ů ł ő ą …; U+0100-017F without French œ): a line with them is Czech,
+-- Croatian, Polish … - languages this addon does not translate, so its words are not words to add
+-- (2026-12-04: three of five reported lists were mostly Czech and Croatian guild ads)
+function UnknownTermLogger.centralEuropean(text)
+    if type(text) ~= "string" then return false end
+    for lead, cont in text:gmatch("([\196\197])([\128-\191])") do
+        if not (lead == "\197" and (cont == "\146" or cont == "\147")) then return true end
+    end
+    return false
+end
+
 function ns.RecordUnknownChat(text, lang, gloss)
     if not ns.db or not gloss.unknown or #gloss.unknown == 0 then return end
     if type(text) ~= "string" or UnknownTermLogger.writtenInOwnLanguage(text, lang) then return end
     -- English and the reader's own Latin-letter language cannot be told apart
     if lang == "en" and (ns.LATIN_NON_EN_CLIENT or LATIN_TARGET[ns.ResolveTargetLanguageCode()]) then return end
+    if UnknownTermLogger.centralEuropean(text) then return end
     local savedDB = ns.db.unknownChat
     if type(savedDB) ~= "table" or savedDB.v ~= UNKNOWN_LIST_VERSION then
         savedDB = { v = UNKNOWN_LIST_VERSION, words = {}, samples = {} }

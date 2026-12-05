@@ -7046,4 +7046,240 @@ grade=등급=grade
 ea=개당=each
 findparty=파티 찾기=looking for party
 hook=갈고리=hook
+xmute=변환=transmute
+ogr=오그리마=Orgrimmar
+tele=순간이동=teleport
+rev=부활=resurrect
+mith=미스릴=mithril
+bootybay=무법항=Booty Bay
+layerswap=레이어 이동=layer swap
+plis=부탁합니다=please
+carefull=조심=careful
+jsut=그냥/방금=just
+agroo=어그로=aggro
+beetwin=사이=between
+didnbt=안 했다=didn't
+enhcnat=마법부여=enchant
+arcnait=아케이나이트=arcanite
+hink=생각해=think
+kil=잡기=kill
+eyeah=응=yeah
+ookey=좋아=okay
+weap=무기=weapon
+off-spec=보조 특성=off specialization
+mates=친구=mate
+walls=벽=wall
+elites=정예=elite
+glove=장갑=gloves
+recruitment=모집=recruit
+dwarven=드워프=Dwarf
+casting=시전=cast
+flying=날아가다=fly
+goodbye=잘 가=bye
+happening=일어나다=happen
+missed=놓치다=miss
+required=필요하다=require
+offered=제안=offer
+growing=자라다=grow
+sitting=앉다=sit
+gets=얻다=get
+fees=수수료=fee
+guilds=길드=guild
+casuals=캐주얼=casual
+taxi=비행 경로=flight path
+wiping=전멸=wipe
+lockingping=자물쇠 따기=lockpicking
+waylaid=잘못 놓인=waylaid
+waylaid supplies=잘못 놓인 보급품=Waylaid Supplies
+supply=보급품=supplies
+supplies=보급품=supplies
+opening=여는 중=opening
+roof=지붕=roof
+bless=축복=blessing
+vibes=분위기=vibes
+spike=가시=spikes
+spikes=가시=spikes
+aussie=호주인=Australian
+massive=거대한=massive
+experience=경험=experience
+battle=전투=battle
+stream=방송=stream
+deck=카드 덱=deck
+meeting=모임=meeting
+commerce=상업=commerce
+greatly=크게=greatly
+steps=단계=steps
+helping=돕는 중=helping
+player's=플레이어의=player's
+enjoyers=즐기는 사람들=enjoyers
+attach=부착=attach
+attaching=부착=attach
+attachment=부착=attach
+welcoming=환영=welcoming
+zero=0=zero
+direct=직접=direct
+prison=감옥=prison
+dawn=새벽=dawn
+switch=바꾸다=switch
+everywhere=어디에나=everywhere
+regardless=상관없이=regardless
+mythic=신화=mythic
+poor=불쌍한=poor
+unlock=해제=unlock
+parsing=로그 분석=parsing
+platform=플랫폼=platform
+lockpicker=자물쇠 따는 사람=lockpicker
+roles=역할=roles
+scum=쓰레기=scum
+kids=애들=kids
+mallet=망치=mallet
+wheel=바퀴=wheel
+bracket=구간=bracket
+spinning=회전=spinning
+wed=수요일=Wednesday
+wednesday=수요일=Wednesday
+thursday=목요일=Thursday
+wed-thur=수-목=Wednesday-Thursday
+environment=환경=environment
+gchat=길드 채팅=guild chat
+guild chat=길드 채팅=guild chat
+journey=여정=journey
+wanted=원했다=wanted
+guides=공략=guides
+playstyles=플레이 방식=playstyles
+discovery=발견=discovery
+late-night=심야=late-night
+lively=활기찬=lively
+recreate=재현하다=recreate
+respect=존중=respect
+tight=빡빡한=tight
+browse=둘러보다=browse
+policy=규칙=policy
+strict=엄격한=strict
+american=미국인=American
+cave=동굴=cave
+district=지구=district
+flash=섬광=flash
+gamers=게이머들=gamers
+tab=탭=tab
+worried=걱정되다=worried
+forgot=잊어버렸다=forgot
+customer=손님=customer
+existing=기존=existing
+peak=정점=peak
+toilet=화장실=toilet
+fully=완전히=fully
+jungle=정글=jungle
+shower=샤워=shower
+crystal=수정=crystal
+air=공기=air
+attacking=공격 중=attacking
+campfire=모닥불=campfire
+chains=사슬=chains
+heard=들었다=heard
+properly=제대로=properly
+stronger=더 강한=stronger
+terrible=끔찍한=terrible
+thanksgiving=추수감사절=Thanksgiving
+pack=몹 무리=pack
+packs=몹 무리=pack
+press=누르다=press
+rush=러시=rush
+rushing=러시=rush
+seal=문장=seal
+chests=상자=chests
+hire=고용=hire
+junkboxes=잡동사니 상자=junkboxes
+stationed=주둔한=stationed
+stubborn=고집 센=stubborn
+ambitious=야심 찬=ambitious
+bridge=다리=bridge
+changed=바뀌었다=changed
+delete=삭제=delete
+downstairs=아래층=downstairs
+downstair=아래층=downstairs
+drag=끌다=drag
+exchange=교환=exchange
+flame=불꽃=flame
+medallion=메달=medallion
+herd=무리=herd
+prepping=준비 중=preparing
+ready-made=기성품=ready-made
+ru-speaking=러시아어 사용=Russian-speaking
+ex-ussr=구소련=ex-USSR
+sleepy=졸린=sleepy
+warsong=전쟁노래=Warsong
+smaller=더 작은=smaller
+ones=것들=ones
+spur=박차=spurs
+spurs=박차=spurs
+mithril spurs=미스릴 박차=Mithril Spurs
+armorsmith=방어구제작자=armorsmith
+asking=묻는 중=asking
+aksing=묻는 중=asking
+dam=댐=dam
+politics=정치=politics
+government=정부=government
+sale=판매=sale
+advance=전진=advance
+ai-free=AI 미사용=ai-free
+alredy=이미=already
+ankh=십자가=ankh
+archive=기록 보관소=archive
+artisanal=수제=artisanal
+aura=오라=aura
+beef=소고기=beef
+beggar=거지=beggar
+boses=보스들=bosses
+bother=신경 쓰다=bother
+burned=불탔다=burned
+cake=케이크=cake
+celebrian diamond=셀레브리안 다이아몬드=celebrian diamond
+celebrian rod=셀레브리안 마법봉=celebrian rod
+circle=원=circle
+clearr=정리/클리어=clear
+collect=모으다=collect
+collor=색=color
+colors=색상=colors
+colours=색상=colors
+convince=설득하다=convince
+cross=십자=cross
+crystals=수정=crystals
+darnasus=다르나서스=Darnassus
+delivery=배달=delivery
+depoison=독을 해제하다=remove poison
+diamond=마름모=diamond
+diferent=다른=different
+disabled=비활성화됨=disabled
+flightpath=비행 경로=flight path
+gnomes=노움=gnomes
+hand-channeled=직접 시전한=hand-channeled
+nagas=나가=nagas
+nerd=덕후=nerd
+period=기간=period
+plagued=역병에 걸린=plagued
+pond=연못=pond
+postal=우편=postal
+premium=프리미엄=premium
+preservatives=보존료=preservatives
+profit=이익=profit
+purchase=구매=purchase
+realistic=현실적인=realistic
+rebel=반란군=rebel
+sageblade=현자의 검=sageblade
+sample=표본=sample
+small-batch=소량 생산=small-batch
+stolen=도난당한=stolen
+stolen valor=가짜 무공=stolen valor
+summonign=소환 중=summoning
+system=시스템=system
+tobacco=담배=tobacco
+travelling=여행 중=travelling
+treat=대접하다=treat
+triangle=삼각형=triangle
+troll temper=트롤 경화제=troll temper
+uncracked scarab shell=온전한 왕쇠똥구리 껍질=uncracked scarab shell
+valor=용맹=valor
+weekly=매주=weekly
+zepp=비행선=zeppelin
 ]=]

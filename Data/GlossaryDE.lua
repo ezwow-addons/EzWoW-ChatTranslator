@@ -3802,4 +3802,69 @@ glaube=~라고 생각해=I think
 grade=방금=just now
 hin=그쪽으로=towards there
 jemadn=누군가=someone
+abenteuerer=모험가=adventurer
+abenteurer=모험가=adventurer
+abgehauen=떠났다=ran off
+auc=또한=also
+aufleben=되살리기=Revive
+automatisches=자동=automatic
+bannt=추방한다=banishes
+bock auf=~하고 싶다=want to
+bräuchten=필요할 텐데=would need
+celebriandiamant=셀레브리안 다이아몬드=celebrian diamond
+celebriangriff=셀레브리안 마법봉=celebrian rod
+cleansen=해제=cleanse
+coole=멋져=cool
+darunter=그 아래에=beneath it
+dauert=지속된다=lasts
+denen=그것들=those
+dinger=것들=things
+donnerstags=목요일마다=on thursdays
+einenheiler=힐러 한 명=a healer
+entspanntes=편안한=relaxed
+erfolge=업적=achievements
+ersrt=처음=first
+familie=가족=family
+fehlt=빠져 있다=is missing
+finde=찾다=find
+gedrückt=눌렀다=pressed
+gefährten=동료들=companions
+geheilt=치유받은=healed
+geheilte=치유받은=healed
+geholt=가져왔다=fetched
+gesheept=변이된=polymorphed
+getankt=탱킹했다=tanked
+gibts=있다=there is
+hab bock=~하고 싶다=want to
+heinfach=쉬움=easy
+kriegen=얻다=get
+merke=알아차리다=notice
+mob markieren=몹에 징표를 찍다=mark mobs
+mob-markieren=몹에 징표를 찍다=mark mobs
+mosh'aru-schrifttafel=모쉬아루 서판=mosh'aru tablet
+möchten=~하고 싶다=would like
+noch einmal=다시 한번=once again
+nocheinmal=다시 한번=once again
+notfalls=필요하면=if necessary
+orangener=주황색의=orange-colored
+paarmal=여러 번=several times
+premium=프리미엄=premium
+reihenfolge=순서=sequence
+rein=안으로=inside
+schildkröte=거북이=turtle
+schlafsack=침낭=sleeping bag
+schreibt=쓴다=writes
+sharen=공유=share
+skarabäusschale=왕쇠똥구리 껍질=scarab shell
+steht=서 있다=stands
+stellt=놓는다=places
+tafel=서판=tablet
+tafeln=서판들=tablets
+trollaushärter=트롤 경화제=troll temper
+trolle=트롤=trolls
+unbeschädigte=손상되지 않은=undamaged
+unbeschädigte skarabäusschale=온전한 왕쇠똥구리 껍질=uncracked scarab shell
+vergrößern=확대하다=enlarge
+weisenklinge=현자의 검=sageblade
+öffne=모집 중/열림=open
 ]=]
