@@ -6523,8 +6523,9 @@ bmh=검은아귀 요새=Blackmaw Hold
 shaper's terrace=구체자의 정원=Shaper's Terrace
 shapers terrace=구체자의 정원=Shaper's Terrace
 shapers=구체자의 정원=Shaper's Terrace
-barrow deeps=지하 동굴=Barrow Deeps
-barrow=지하 동굴=Barrow Deeps
+barrow deeps=지하 심굴=Barrow Deeps
+the barrow deeps=지하 심굴=Barrow Deeps
+barrow=지하 심굴=Barrow Deeps
 hyjal summit=하이잘 정상=Hyjal Summit
 hyjal=하이잘 정상=Hyjal Summit
 repp=수도원 도서관/무기고/대성당=Scarlet Monastery

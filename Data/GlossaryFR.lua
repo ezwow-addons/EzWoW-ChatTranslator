@@ -2670,7 +2670,7 @@ profiter=즐기다=enjoy
 profond=깊은=deep
 profondeurs de brassenoire=검은심연 나락=blackfathom deeps
 profondeurs de rochenoire=검은바위 나락=blackrock depths
-profondeurs des tertres=지하 동굴=barrow deeps
+profondeurs des tertres=지하 심굴=Barrow Deeps
 progression=진행도=progress
 projectiles des arcanes=신비한 화살=arcane missiles
 projection totémique=토템 재배치=totemic projection

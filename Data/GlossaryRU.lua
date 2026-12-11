@@ -3158,7 +3158,7 @@ XD=ㅋㅋ=XD
 Тюрьма острова Алькац=알카즈 섬 감옥=Alcaz Island Prison
 Крепость Черной Пасти=검은아귀 요새=Blackmaw Hold
 Терраса Творцов=구체자의 정원=Shaper's Terrace
-Глубины Курганов=지하 동굴=Barrow Deeps
+Глубины Курганов=지하 심굴=Barrow Deeps
 Вершина Хиджала=하이잘 정상=Hyjal Summit
 суммон плз=소환 부탁해요=summon please
 сум плз=소환 부탁해요=summon please

@@ -3486,7 +3486,7 @@ FM 大师=마법부여 장인=master enchanter
 奥卡兹岛监狱=알카즈 섬 감옥=Alcaz Island Prison
 黑颚要塞=검은아귀 요새=Blackmaw Hold
 塑造者之台=구체자의 정원=Shaper's Terrace
-兽穴深渊=지하 동굴=Barrow Deeps
+兽穴深渊=지하 심굴=Barrow Deeps
 海加尔峰=하이잘 정상=Hyjal Summit
 斯坦索姆DK区=스트라솔름 언데드 구역=Stratholme undead side
 血色军械库=붉은십자군 수도원 무기고=SM Armory

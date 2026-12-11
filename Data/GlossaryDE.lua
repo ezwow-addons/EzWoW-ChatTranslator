@@ -1325,7 +1325,7 @@ gott=신=god
 gott sei dank=다행이다=thank god
 gottesschild=천상의 보호막=divine shield
 grabe=파는 중=digging
-grabhügeltiefen=지하 동굴=barrow deeps
+grabhügeltiefen=지하 심굴=Barrow Deeps
 grabmal des sargeras=살게라스의 무덤=tomb of sargeras
 grau=잡템(회색)=gray
 grauer mob=회색몹=grey mob

@@ -2905,7 +2905,7 @@ Bastión Krol'dok=크롤도크 요새=Krol'dok Stronghold
 Prisión de la Isla Alcaz=알카즈 섬 감옥=Alcaz Island Prison
 Bastión Faucesnegras=검은아귀 요새=Blackmaw Hold
 Terraza del Creador=구체자의 정원=Shaper's Terrace
-Profundidades del Túmulo=지하 동굴=Barrow Deeps
+Profundidades del Túmulo=지하 심굴=Barrow Deeps
 La Cima Hyjal=하이잘 정상=Hyjal Summit
 busco más=파티원 더 구함=looking for more
 falta dps=딜러 부족=need DPS

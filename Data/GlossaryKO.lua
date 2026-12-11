@@ -4110,7 +4110,9 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 알카즈 섬 감옥=알카즈 섬 감옥=Alcaz Island Prison
 검은아귀 요새=검은아귀 요새=Blackmaw Hold
 구체자의 정원=구체자의 정원=Shaper's Terrace
-지하 동굴=지하 동굴=Barrow Deeps
+지하 동굴=지하 심굴=Barrow Deeps
+지하 심굴=지하 심굴=Barrow Deeps
+지하굴=지하 심굴=Barrow Deeps
 하이잘 정상=하이잘 정상=Hyjal Summit
 소환 부탁드립니다=소환 부탁드립니다=summon please
 차원문 부탁드립니다=차원문 부탁드립니다=portal please
