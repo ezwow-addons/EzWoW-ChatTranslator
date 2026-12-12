@@ -635,6 +635,7 @@ function ns.OpenCopyableChatDialog(text, title, hint, keepOpen)
             ns.UIKit:ApplyBackdrop(copy, 1, 1)
             copy:SetBackdropColor(0.071, 0.094, 0.122, 0.97)
             copy:SetBackdropBorderColor(0.478, 0.855, 0.831, 1.00)
+            if ns.Skin then ns.Skin.Window(copy) end
         end
         copy:EnableMouse(true)
         copy:SetMovable(true)
@@ -661,6 +662,7 @@ function ns.OpenCopyableChatDialog(text, title, hint, keepOpen)
             ns.UIKit:ApplyBackdrop(box, 1, 1)
             box:SetBackdropColor(0.047, 0.067, 0.086, 0.96)
             box:SetBackdropBorderColor(0.204, 0.298, 0.357, 1.00)
+            if ns.Skin then ns.Skin.Input(box) end
         end
         copy.box = box
         local scroll = CreateFrame("ScrollFrame", nil, box)
@@ -734,6 +736,7 @@ function ns.OpenCopyableChatDialog(text, title, hint, keepOpen)
             ns.UIKit:ApplyBackdrop(close, 1, 1)
             close:SetBackdropColor(0.114, 0.157, 0.192, 0.96)
             close:SetBackdropBorderColor(0.204, 0.298, 0.357, 1)
+            if ns.Skin then ns.Skin.Button(close, "red") end
         end
         local dismissTxt = close:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         dismissTxt:SetPoint("CENTER")

@@ -3867,4 +3867,25 @@ unbeschädigte skarabäusschale=온전한 왕쇠똥구리 껍질=uncracked scara
 vergrößern=확대하다=enlarge
 weisenklinge=현자의 검=sageblade
 öffne=모집 중/열림=open
+alte=오래된=old
+aufgehoben=주웠음=picked up
+bock=할 마음=willingness
+boxen=상자들=boxes
+erben=상속하다=inherit
+fällen=경우에=cases
+fällen des irdenen gesangs=대지의 노래 폭포=Earth Song Falls
+gaming=게임 플레이=gaming
+ganzen=전체=whole
+gesangs=노래의=of song
+halycon=할리콘=Halycon
+irdenen=대지의=earthen
+killreihenfolge=처치 순서=kill order
+kristallschnitzerei=수정 조각품=crystal carving
+leg=놓아=put down
+liege=누워 있다=lying down
+ne=하나의=a
+neuer=새로운=new
+oha=오호=wow
+theradrische=테라드릭=Theradric
+viertel=구역=district
 ]=]

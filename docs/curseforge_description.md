@@ -18,7 +18,7 @@ A real-time dictionary translator for WoW Forever. Foreign chat gets a language 
 - Hover the tag or the message for the original text, rough meaning and every known term.
 - Understands numbers and LFG shorthand like `30g`, `1.5k`, `lvl40`, `lf2m`, `4=1`, keyboard-layout mistakes and stretched spellings (`invvvvv`).
 - Choose which source languages (Korean, Chinese, Japanese, Russian, English, Spanish) and channels (public, say/yell, guild, party/raid/instance, whispers) are translated. Chat already in your language is left alone.
-- Use `/ezct unknown` to see and copy foreign chat expressions missing from the dictionary.
+- Use `/ezct unknown` to copy up to 80 unknown expressions per page. Use `/ezct unknown 2` for the next page.
 - Use **Collected** in the settings to see untranslated item and spell descriptions collected in the background.
 
 ### Send in another language
@@ -64,7 +64,7 @@ WoW Forever용 실시간 사전 번역 애드온입니다. 외국어 채팅에 �
 - 태그나 메시지에 마우스를 올리면 원문, 대략적인 뜻, 찾은 표현과 현재 인식률이 나옵니다.
 - `30g`, `1.5k`, `lvl40`, `lf2m`, `4=1` 같은 숫자·모집 표현, 한/영 자판 실수, `invvvvv` 같은 늘어진 철자도 알아듣습니다.
 - 번역할 원문 언어(한국어·중국어·일본어·러시아어·영어·스페인어)와 채널(공개, 일반 대화·외치기, 길드, 파티·공격대·인스턴스, 귓속말)을 고를 수 있습니다. 내 언어로 쓴 채팅은 그대로 둡니다.
-- `/ezct 미등록`으로 사전에 없는 외국어 채팅 표현을 보고 복사할 수 있습니다.
+- `/ezct 미등록`으로 미등록 표현을 한 번에 80개까지 복사할 수 있습니다. 다음 목록은 `/ezct 미등록 2`로 엽니다.
 - 아이템·주문 툴팁의 미번역 문장은 설정창의 **수집 문장**에서 볼 수 있습니다.
 
 ### 외국어로 보내기

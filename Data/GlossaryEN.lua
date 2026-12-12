@@ -7283,4 +7283,177 @@ uncracked scarab shell=온전한 왕쇠똥구리 껍질=uncracked scarab shell
 valor=용맹=valor
 weekly=매주=weekly
 zepp=비행선=zeppelin
+aest=호주 동부 표준시=AEST
+anal=항문의=anal
+anti=대항=against
+anus=항문=anus
+anyone's=누구의 것이든=anyone's
+anyones=누구의 것이든=anyone's
+archivist galford=기록관 갈포드=Archivist Galford
+ass=엉덩이=butt
+ave christus rex=그리스도 왕 만세=hail Christ the King
+azereroths=아제로스의=Azeroth's
+azeroth's=아제로스의=Azeroth's
+backs=등=backs
+baff=버프=buff
+balkan=발칸=Balkan
+ballsack=음낭=scrotum
+bg's=전장=battlegrounds
+bidet=비데=bidet
+bidets=비데=bidet
+blackstone=검은 돌=black stone
+blizzzaard=눈보라=Blizzard
+brbr=금방 올게=be right back
+butt=엉덩이=butt
+byo=직접 지참=bring your own
+byo mats=재료 지참=bring your own materials
+byo matts=재료 지참=bring your own materials
+chants=마법부여=enchants
+christian=기독교인=Christian
+christus rex=그리스도 왕=Christ the King
+clickers=마우스로 스킬을 누르는 사람들=clickers
+corn=옥수수=corn
+crawl=기어가다=crawl
+dealing=가하는 중=dealing
+dealing damage=피해를 주는 중=dealing damage
+dear=친애하는=dear
+deepdive=심층 분석=deep dive
+disposing=처분하는 중=disposing
+dmhg=피해량=damage
+dookie=똥=poop
+eegs=알=eggs
+eggs=알=eggs
+everyo=모두=everyone
+feiry=불꽃 마부=fiery weapon
+fiddlesticks=이런=darn
+filth=오물=filth
+flamescale=화염비늘=flamescale
+fuck=젠장=damn
+fucked=망했다=screwed
+gagha=ㅋㅋ=laughing
+galford=갈포드=Galford
+generosity=너그러움=generosity
+gorger=먹보=gorger
+gzgz=축하합니다=congratulations
+hahahah=ㅋㅋ=laughing
+handsomer=더 잘생긴=more handsome
+hihi=안녕=hi
+indigo=남색=indigo
+jed=제드=Jed
+khargat=카르가스=Kargath
+kill order=처치 순서=kill order
+laid=놓은=laid
+lest=하지 않도록=lest
+lionheart=사자의 심장=lionheart
+lionheart helm=사자심장 투구=lionheart helm
+loom=베틀=loom
+master=대가=master
+mastor=대가=master
+matts=재료=materials
+mercy=자비=mercy
+mine=내 것=mine
+nujni=필요함=needed
+nujni vse=모든 직업 모집=all classes wanted
+operated=운영되는=operated
+operatives=요원들=operatives
+ops=이런=oops
+persuader=강권의 망치=Persuader
+piss=오줌=piss
+pissed off=화가 난=angry
+pissing=오줌 누는 중=peeing
+pissing me off=나를 화나게 하는=making me angry
+qaq=ㅠㅠ=crying
+ramstein the gorger=먹보 람스타인=Ramstein the Gorger
+shaqre=공유=share
+signs=서명=signatures
+skullflame=해골 화염=skullflame
+tapering=점차 줄어드는=gradually decreasing
+the persuader=강권의 망치=Persuader
+unemployed=실직한=unemployed
+utc=협정 세계시=UTC
+vse=모두=everyone
+woke=잠에서 깼다=woke up
+xdd=ㅋㅋ=laughing
+zag zag=알겠습니다=understood
 ]=]
+
+-- Mixed-language guild recruitment. Only used when the line has a distinct recruitment cue.
+ns.RecruitmentWords = {
+    ["aktivnosti"] = { "활동", "activities", "aktivnosti" },
+    ["aktivní"] = { "활동적인", "active", "aktivní" },
+    ["balkanski"] = { "발칸 지역", "Balkan", "balkanski" },
+    ["banka"] = { "은행", "bank", "banka" },
+    ["borbu"] = { "전투", "combat", "borbu" },
+    ["budujeme"] = { "만들고 있어요", "we are building", "budujeme" },
+    ["chceš"] = { "원하시나요", "do you want", "chceš" },
+    ["chodit"] = { "다니다", "go regularly", "chodit" },
+    ["clanove"] = { "길드원", "members", "clanove" },
+    ["cleny"] = { "길드원", "members", "cleny" },
+    ["dan"] = { "그러면", "then", "dan" },
+    ["dobru"] = { "좋은", "good", "dobru" },
+    ["držíme"] = { "유지합니다", "we keep", "držíme" },
+    ["dungeony"] = { "던전", "dungeons", "dungeony" },
+    ["ekipa"] = { "팀", "team", "ekipa" },
+    ["fazi"] = { "단계", "phase", "fazi" },
+    ["formira"] = { "만드는 중", "forming", "formira" },
+    ["formiranje"] = { "결성", "formation", "formiranje" },
+    ["grupe"] = { "파티", "group", "grupe" },
+    ["guilda"] = { "길드", "guild", "guilda" },
+    ["guildu"] = { "길드", "guild", "guildu" },
+    ["hledáme"] = { "구합니다", "looking for", "hledáme" },
+    ["informacija"] = { "정보", "information", "informacija" },
+    ["javite"] = { "연락 주세요", "contact us", "javite" },
+    ["je"] = { "이다", "is", "je" },
+    ["jij"] = { "너", "you", "jij" },
+    ["každý"] = { "누구나", "everyone", "každý" },
+    ["kde"] = { "어디", "where", "kde" },
+    ["koji"] = { "어떤", "which", "koji" },
+    ["kolem"] = { "주변", "around", "kolem" },
+    ["komunita"] = { "커뮤니티", "community", "komunita" },
+    ["levelovanja"] = { "레벨업", "leveling", "levelovanja" },
+    ["lidí"] = { "사람들", "people", "lidí" },
+    ["má"] = { "가지고 있음", "has", "má" },
+    ["místo"] = { "자리", "spot", "místo" },
+    ["mít"] = { "가지다", "have", "mít" },
+    ["naar"] = { "방향으로", "towards", "naar" },
+    ["nabira"] = { "모집 중", "recruiting", "nabira" },
+    ["nabírá"] = { "모집 중", "recruiting", "nabírá" },
+    ["napis"] = { "메시지 주세요", "message me", "napis" },
+    ["napiš"] = { "메시지 주세요", "message me", "napiš" },
+    ["našich"] = { "우리의", "our", "našich" },
+    ["nove"] = { "새로운", "new", "nove" },
+    ["novi"] = { "새로운", "new", "novi" },
+    ["nové"] = { "새로운", "new", "nové" },
+    ["nábor"] = { "모집", "recruitment", "nábor" },
+    ["nám"] = { "우리에게", "to us", "nám" },
+    ["otevřen"] = { "열려 있음", "open", "otevřen" },
+    ["partu"] = { "파티", "group", "partu" },
+    ["planiramo"] = { "계획 중", "we plan", "planiramo" },
+    ["polako"] = { "천천히", "slowly", "polako" },
+    ["progresa"] = { "진행", "progress", "progresa" },
+    ["při"] = { "동안", "during", "při" },
+    ["přidej"] = { "합류하세요", "join", "přidej" },
+    ["questy"] = { "퀘스트", "quests", "questy" },
+    ["raidy"] = { "공격대", "raids", "raidy" },
+    ["se"] = { "자신을", "oneself", "se" },
+    ["sebe"] = { "자기 자신", "oneself", "sebe" },
+    ["smo"] = { "저희는", "we are", "smo" },
+    ["sobě"] = { "자기 자신", "oneself", "sobě" },
+    ["sprema"] = { "준비 중", "preparing", "sprema" },
+    ["svoje"] = { "자신의", "own", "svoje" },
+    ["své"] = { "자신의", "own", "své" },
+    ["takodje"] = { "또한", "also", "takodje" },
+    ["takođe"] = { "또한", "also", "takođe" },
+    ["trazi"] = { "구함", "looking for", "trazi" },
+    ["traži"] = { "구함", "looking for", "traži" },
+    ["trenutno"] = { "현재", "currently", "trenutno" },
+    ["tváře"] = { "얼굴들", "faces", "tváře" },
+    ["vise"] = { "더 많은", "more", "vise" },
+    ["više"] = { "더 많은", "more", "više" },
+    ["vole"] = { "좋아함", "like", "vole" },
+    ["za"] = { "위한", "for", "za" },
+    ["získávat"] = { "얻다", "obtain", "získávat" },
+    ["članove"] = { "길드원", "members", "članove" },
+    ["členy"] = { "길드원", "members", "členy" },
+    ["řad"] = { "대열", "ranks", "řad" },
+}

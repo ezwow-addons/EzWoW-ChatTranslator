@@ -3166,4 +3166,5 @@ XD=ㅋㅋ=XD
 рес плз=부활 부탁해요=resurrect please
 бладласт=피의 욕망(블러드)=Bloodlust
 героизм=영웅심(블러드)=Heroism
+ж=강조 표현=indeed
 ]=]

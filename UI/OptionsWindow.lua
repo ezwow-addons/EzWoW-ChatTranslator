@@ -38,6 +38,7 @@ function SettingsDialog.check(parent, resolveLabel, x, y, get, set, maxW, create
     end
     if not checkWidget then
         checkWidget = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
+        if ns.Skin then ns.Skin.Check(checkWidget) end
         checkWidget:SetSize(26, 26)
     end
     checkWidget:SetPoint("TOPLEFT", createOptionRadioButton and x + 3 or x, createOptionRadioButton and y - 3 or y)
@@ -74,6 +75,7 @@ function SettingsDialog.createSectionHeaderLabel(parent, key, x, y)
     labelRegion:SetWidth(COL_W)
     labelRegion:SetJustifyH("LEFT")
     labelRegion:SetTextColor(0.478, 0.855, 0.831)
+    if ns.Skin then ns.Skin.Section(labelRegion) end
     if labelRegion.SetWordWrap then labelRegion:SetWordWrap(false) end
     local line = parent:CreateTexture(nil, "ARTWORK")
     line:SetColorTexture(0.204, 0.298, 0.357, 0.85)
@@ -97,6 +99,7 @@ function SettingsDialog.createTranslatorButton(parent, w, h, isAccent, onClick)
     buttonWidget:SetSize(w or 140, h or 26)
     if buttonWidget.SetBackdrop then
         ns.UIKit:ApplyBackdrop(buttonWidget, 1, 1)
+        if ns.Skin then ns.Skin.Button(buttonWidget, isAccent and "blue") end
     end
     local function applyNormalButtonLook()
         if not buttonWidget.SetBackdropColor then return end
@@ -174,6 +177,7 @@ function SettingsDialog.constructMainFrame()
         ns.UIKit:ApplyBackdrop(containerFrame, 1, 1)
         containerFrame:SetBackdropColor(0.071, 0.094, 0.122, 0.97)
         containerFrame:SetBackdropBorderColor(0.204, 0.298, 0.357, 1.00)
+        if ns.Skin then ns.Skin.Window(containerFrame) end
     end
 
     local top = CreateFrame("Frame", nil, containerFrame, BackdropTemplateMixin and "BackdropTemplate" or nil)
@@ -194,6 +198,7 @@ function SettingsDialog.constructMainFrame()
     headerAccent:SetPoint("BOTTOMRIGHT", top, "BOTTOMRIGHT", 0, 0)
     headerAccent:SetHeight(2)
     headerAccent:SetColorTexture(0.478, 0.855, 0.831, 0.95)
+    if ns.Skin then ns.Skin.Header(top, headerAccent) end
 
     containerFrame:EnableMouse(true)
     containerFrame:SetMovable(true)
@@ -416,11 +421,11 @@ SlashCmdList.EZWOWCHATTRANSLATOR = function(raw)
         if ns.PrintStatus then ns.PrintStatus() end
         return
     end
-    if rawMessage == "미등록" or rawMessage == "unknown" then
-        if ns.ShowUnknownChat then ns.ShowUnknownChat() end
+    local cmd, rest = rawMessage:match("^(%S+)%s*(.-)$")
+    if (cmd == "미등록" or cmd == "unknown") and rest:match("^%d*$") then
+        if ns.ShowUnknownChat then ns.ShowUnknownChat(tonumber(rest)) end
         return
     end
-    local cmd, rest = rawMessage:match("^(%S+)%s*(.-)$")
     if cmd == "lang" or cmd == "language" or cmd == "locale" or cmd == "언어" then
         local mapped = LANG_ARG_MAP[rest]
         if mapped and ns.db then

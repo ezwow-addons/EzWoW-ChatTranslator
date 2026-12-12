@@ -155,7 +155,7 @@ function ns.RecordUnknownChat(text, lang, gloss)
         savedDB.samples[#savedDB.samples + 1] = sample
     end
 end
-function ns.ShowUnknownChat()
+function ns.ShowUnknownChat(page)
     local savedDB = ns.db and ns.db.unknownChat
     if type(savedDB) == "table" and savedDB.v ~= UNKNOWN_LIST_VERSION then savedDB = nil end
     local L = ns.L or {}
@@ -176,13 +176,18 @@ function ns.ShowUnknownChat()
     local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
     local okMeta, version = false, nil
     if type(getMeta) == "function" then okMeta, version = pcall(getMeta, ADDON, "Version") end
+    local pages = math.max(1, math.ceil(#sorted / MAX_EXPORT_WORDS))
+    page = math.max(1, math.min(pages, math.floor(tonumber(page) or 1)))
+    local first = (page - 1) * MAX_EXPORT_WORDS + 1
+    local last = math.min(#sorted, first + MAX_EXPORT_WORDS - 1)
     local lineList = {
-        string.format("EzWoW - Chat Translator %s | client %s | result %s | %d words",
+        string.format("EzWoW - Chat Translator %s | client %s | result %s | %d %s | %d total | %d/%d",
             okMeta and tostring(version) or "?", GetLocale and GetLocale() or "?",
-            tostring(ns.ResolveTargetLanguageCode and ns.ResolveTargetLanguageCode() or "?"), #sorted),
+            tostring(ns.ResolveTargetLanguageCode and ns.ResolveTargetLanguageCode() or "?"),
+            last - first + 1, first == last and "word" or "words", #sorted, page, pages),
     }
     local byLang, langOrder = {}, {}
-    for index = 1, math.min(#sorted, MAX_EXPORT_WORDS) do
+    for index = first, last do
         local lang, term = sorted[index][1]:match("^([^:]+):(.*)$")
         if not byLang[lang] then byLang[lang] = {}; langOrder[#langOrder + 1] = lang end
         local list = byLang[lang]
@@ -206,14 +211,19 @@ function ns.ShowUnknownChat()
         end
     end
     savedDB.samples = retained
-    if #shown > 0 then
+    if page == 1 and #shown > 0 then
         lineList[#lineList + 1] = ""
         lineList[#lineList + 1] = "[samples]"
         for index = math.max(1, #shown - MAX_EXPORT_SAMPLES + 1), #shown do lineList[#lineList + 1] = shown[index] end
     end
+    local hint = L.unknownSendHint
+    if pages > 1 then
+        local nextPage = page < pages and (page + 1) or 1
+        hint = (hint or "") .. ("  [%d/%d]  /ezct unknown %d"):format(page, pages, nextPage)
+    end
     ns.OpenCopyableChatDialog(table.concat(lineList, "\n"),
         L.unknownCopyTitle or (GetLocale and GetLocale() == "koKR" and "미등록 표현 전체 복사: Ctrl+C" or "Copy unknown expressions: Ctrl+C"),
-        L.unknownSendHint, true)
+        hint, true)
 end
 
 function ns.CountUnknownChat()

@@ -230,7 +230,7 @@ function UnitHoverInspector.locateUnit(name)
 end
 function UnitHoverInspector.resolveTip(owner)
     if not tipWidget then
-        tipWidget = CreateFrame("GameTooltip", "EzWoWChatTranslatorPlayerTooltip", UIParent, "GameTooltipTemplate")
+        tipWidget = CreateFrame("GameTooltip", "EzWoWChatTranslatorPlayerTooltip", UIParent, "SharedTooltipTemplate")
     end
     
     -- with EzWoW - Tooltip set to follow the mouse, use its direction like every other EzWoW tooltip
@@ -244,23 +244,44 @@ function UnitHoverInspector.resolveTip(owner)
     tipWidget:ClearLines()
     return tipWidget
 end
+-- A chat hover needs the unit description. The full GameTooltip template
+-- also starts a native health watch whose Lua callback reads secret numbers.
+local function addUnitDescription(tip, unit, fallbackName)
+    local getter = C_TooltipInfo and C_TooltipInfo.GetUnit
+    if type(getter) ~= "function" then return false end
+    local ok, data = pcall(getter, unit)
+    local secret = UnitHoverInspector.hasSecret
+    if not ok or secret(data) or type(data) ~= "table" then return false end
+    local lines = data.lines
+    if secret(lines) or type(lines) ~= "table" or #lines == 0 then return false end
+    local title = lines[1]
+    local name = not secret(title) and type(title) == "table" and title.leftText
+    if secret(name) or type(name) ~= "string" then name = fallbackName end
+    tip:AddLine("|cff7ADAD4EzWoW - Chat Translator|r\n" .. name, 1, 1, 1)
+    for i = 2, #lines do
+        local row = lines[i]
+        if not secret(row) and type(row) == "table" then
+            local text, color = row.leftText, row.leftColor
+            if not secret(text) and type(text) == "string" then
+                local r, g, b = 1, 1, 1
+                if not secret(color) and type(color) == "table" then
+                    local cr, cg, cb = color.r, color.g, color.b
+                    if not (secret(cr) or secret(cg) or secret(cb)) then r, g, b = cr or r, cg or g, cb or b end
+                end
+                tip:AddLine(text, r, g, b, not secret(row.wrapText) and row.wrapText == true)
+            end
+        end
+    end
+    return true
+end
+
 function ns.ShowPlayerTooltip(owner, link, fromRefresh)
     local name = type(link) == "string" and link:match("^player:([^:]+)")
     if not name then return end
     hoveredOwner, hoveredLink = owner, link
     local tooltipObj = UnitHoverInspector.resolveTip(owner)
     local unit = UnitHoverInspector.locateUnit(name)
-    if unit then
-        tooltipObj:SetUnit(unit)
-        
-        local titleStr = _G["EzWoWChatTranslatorPlayerTooltipTextLeft1"]
-        local nameText = titleStr and titleStr:GetText()
-        if titleStr and not UnitHoverInspector.hasSecret(nameText) then
-            -- unit names can be secret values (e.g. during encounters); never concatenate those
-            titleStr:SetText("|cff7ADAD4EzWoW - Chat Translator|r\n" .. (nameText or name))
-        else
-            tooltipObj:AddDoubleLine(" ", "EzWoW - Chat Translator", 0, 0, 0, 0.5, 0.5, 0.5)
-        end
+    if unit and addUnitDescription(tooltipObj, unit, name) then
         tooltipObj:Show()
         if _G.EzWoWTooltipTagSizer and _G.EzWoWTooltipTagSizer.Refit then pcall(_G.EzWoWTooltipTagSizer.Refit, tooltipObj) end
         return

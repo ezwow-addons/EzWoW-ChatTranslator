@@ -487,6 +487,32 @@ local PARTY_COUNT = {
     de = "%d vorhanden, %d gesucht", fr = "%d présents, cherche %d",
 }
 
+-- Avoid interpreting ordinary words and names as recruitment terms outside a guild ad.
+local recruitmentMarkers = {
+    ["nábor"]=true, ["hledáme"]=true, ["přidej"]=true, ["nabírá"]=true, nabira=true,
+    dungeony=true, raidy=true, ["članove"]=true, clanove=true, balkanski=true,
+    ["traži"]=true, trazi=true, formiranje=true, levelovanja=true, jij=true, naar=true,
+}
+
+local function recruitmentDictionary(tokens)
+    if not ns.RecruitmentWords then return end
+    for _, token in ipairs(tokens) do
+        if recruitmentMarkers[token.key] then return ns.RecruitmentWords end
+    end
+end
+
+-- Keep the ordinary meanings of 수도 (capital) and 전부 (everything) in normal sentences.
+local function koreanRaidTerm(key, text)
+    if key == "수도" and (text == key or text:find("수도 탱", 1, true) or text:find("수도 힐", 1, true)
+        or text:find("수도 딜", 1, true) or text:find("죽기", 1, true) or text:find("악사", 1, true)) then
+        return activeLanguageDict.ko["수도사"]
+    end
+    if key == "전부" and (text:match("^전부[%?!%s]*$") or text:find("전부 쿨", 1, true)
+        or text:find("전부 남", 1, true) or text:find("전부 써", 1, true) or text:find("전부 있", 1, true)) then
+        return activeLanguageDict.ko["전투 부활"]
+    end
+end
+
 function TranslationEngine.translateTokenSequence(text, langCode, target, options)
     target = target or ns.ResolveTargetLanguageCode()
     if langCode == "ko" then text = TranslationEngine.collapseKo(text) end
@@ -514,6 +540,7 @@ function TranslationEngine.translateTokenSequence(text, langCode, target, option
         tokens = merged
     end
 
+    local recruitment = recruitmentDictionary(tokens)
     local tokenLanguages = {}
     local function classifyCodepointScript(resolvedValue)
         local cp = resolvedValue and TranslationEngine.decodeUtf8Codepoint(resolvedValue.key, 1)
@@ -540,7 +567,18 @@ function TranslationEngine.translateTokenSequence(text, langCode, target, option
                 finish = finish + 1
             end
             local sourceVal = script
-            if sourceVal == "latin" then sourceVal = TranslationEngine.detectDominantScriptLang(table.concat(text)) or "en" end
+            if sourceVal == "latin" then
+                sourceVal = TranslationEngine.detectDominantScriptLang(table.concat(text)) or "en"
+                -- A lone ambiguous abbreviation can still have an explicit source language.
+                local key = tokens[start].key
+                if sourceVal == "en" and start == 1 and #tokens == 1 and not activeLanguageDict.en[key] then
+                    if (langCode == "de" or langCode == "fr") and activeLanguageDict[langCode][key] then
+                        sourceVal = langCode
+                    elseif key == "à" and activeLanguageDict.fr[key] then
+                        sourceVal = "fr"
+                    end
+                end
+            end
             if sourceVal == "han" or sourceVal == "ja" then sourceVal = japanese and "ja" or "zh" end
             for slotIndex2 = start, finish - 1 do tokenLanguages[slotIndex2] = sourceVal end
             start = finish
@@ -643,7 +681,12 @@ function TranslationEngine.translateTokenSequence(text, langCode, target, option
                     last = tjVal.kind
                     local lookupKey = table.concat(keys)
                     local e = TranslationEngine.lookup(mainDicts, lookupKey)
-                    if not e and used == 1 and tjVal.kind == "word" then e = TranslationEngine.lookup(wordDicts, lookupKey) end
+                    if e and sourceVal == "ko" and (lookupKey == "전부" or lookupKey == "수도") then
+                        e = koreanRaidTerm(lookupKey, text) or e
+                    end
+                    if not e and used == 1 and tjVal.kind == "word" then
+                        e = TranslationEngine.lookup(wordDicts, lookupKey) or (recruitment and recruitment[lookupKey])
+                    end
                     if e then best, bestJ = e, subIndex end
                 elseif tjVal.kind == "other" and (tjVal.key:match("^[%p]$")) then
                     

@@ -4195,4 +4195,46 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 부조화=부조화=disharmony
 화염의 부조화=화염의 부조화=Disharmony of Flame
 빠르게=빠르게=quickly
+공장=공격대장=raid leader
+귀석=귀환석=hearthstone
+극딜=최대 순간 피해=burst DPS
+기원사=기원사=evoker
+깡손=장비 구매 손님=loot buyer
+닌자=아이템 무단 획득=ninja looting
+막공=임시 공격대=pickup raid
+매즈=군중 제어=crowd control
+무득분=아이템 미획득자에게 골드 분배=split gold among non-winners
+보기=보호 성기사=protection paladin
+솬돌=만남의 돌=meeting stone
+솬문=흑마법사 소환문=warlock summoning portal
+수도사=수도사=monk
+수드=수호 드루이드=guardian druid
+신던=신화 던전=mythic dungeon
+쐐기=신화 쐐기돌=Mythic+ keystone
+악사=악마사냥꾼=demon hunter
+업손=레벨업 손님=leveling boost buyer
+영던=영웅 던전=heroic dungeon
+올분=전원 골드 균등 분배=equal gold split for everyone
+와린이=와우 초보자=new WoW player
+와재=와우 베테랑=WoW veteran
+웅심=영웅심=heroism
+일퀘=일일 퀘스트=daily quest
+자판기=음식 탁자 또는 영혼의 샘=refreshment table or soulwell
+전봘=전투 부활=battle resurrection
+전부 가능=전투 부활 가능=battle rez available
+전부 부탁=전투 부활 부탁=battle rez please
+전부 좀=전투 부활 부탁=battle rez please
+전부 주세요=전투 부활 부탁=battle rez please
+전부가능=전투 부활 가능=battle rez available
+전부좀=전투 부활 부탁=battle rez please
+전부주세요=전투 부활 부탁=battle rez please
+전부활=전투 부활=battle resurrection
+정공=고정 공격대=static raid group
+주퀘=주간 퀘스트=weekly quest
+죽기=죽음의 기사=death knight
+쪼렙=낮은 레벨=low level
+쿨=재사용 대기시간=cooldown
+쿨기=주요 재사용 대기 기술=major cooldown
+킬=처치=kill
+트라이=공략 시도=attempt
 ]=]

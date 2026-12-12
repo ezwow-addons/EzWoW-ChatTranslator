@@ -73,7 +73,7 @@ WoW Forever (`Interface: 16001`) · `/ezct`
 | `/ezct <en\|de\|fr\|es\|ru\|zh\|tw\|ja\|ko> 문장` | 문장을 그 언어로 바꿔 채팅 입력창에 넣기 |
 | `/ezct search 단어` (`검색`) | 내장 사전 + 내 단어장 검색 |
 | `/ezct add 단어=뜻` · `/ezct del 단어` · `/ezct list` (`추가` · `삭제` · `목록`) | 내 단어 추가 · 삭제 · 목록 |
-| `/ezct unknown` (`미등록`) | 수집된 미등록 채팅 표현 보기 |
+| `/ezct unknown` (`미등록`) | 미등록 표현을 한 번에 80개까지 복사합니다. 다음 목록은 `/ezct 미등록 2`로 엽니다. |
 | `/ezct collect` (`수집`) · `/ezct collect clear` | 수집한 툴팁 문장 개수 확인 · 수집 기록 지우기 |
 | `/ezct test 문장` (`테스트`) | 문장을 넣어 풀이 결과 시험 |
 | `/ezct status` (`상태`) | 상태 정보 출력 |
@@ -166,7 +166,7 @@ Chat Translator adds a **language tag and a rough meaning** to foreign-language 
 | `/ezct <en\|de\|fr\|es\|ru\|zh\|tw\|ja\|ko> text` | Convert text into that language and put it into the chat box |
 | `/ezct search word` | Search the built-in dictionary and your words |
 | `/ezct add word=meaning` · `/ezct del word` · `/ezct list` | Add · remove · list your words |
-| `/ezct unknown` | Show collected unknown chat expressions |
+| `/ezct unknown` | Copy up to 80 unknown expressions per page. Use `/ezct unknown 2` for the next page. |
 | `/ezct collect` · `/ezct collect clear` | Show the number of collected tooltip sentences · clear the collection |
 | `/ezct test text` | Test how a message is translated |
 | `/ezct status` | Print status information |
